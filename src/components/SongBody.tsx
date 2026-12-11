@@ -52,7 +52,8 @@ interface Piece extends Segment {
 function toWords(segments: Segment[]): Piece[][] {
   const pieces: Piece[] = [];
   for (const seg of segments) {
-    const parts = seg.text.split(/(?<=\s)/);
+    // Corta después de cada espacio, conservándolo (equivale a split(/(?<=\s)/)).
+    const parts = seg.text.match(/[^\s]*\s+|[^\s]+$/g) ?? [''];
     parts.forEach((text, i) =>
       pieces.push(i === 0 ? { ...seg, text } : { text, continuation: true }),
     );

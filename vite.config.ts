@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import legacy from '@vitejs/plugin-legacy';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
@@ -12,6 +13,8 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    // Versión adicional para tablets y teléfonos con navegadores viejos.
+    legacy({ targets: ['chrome >= 49', 'safari >= 12', 'firefox >= 60'] }),
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon-64.png'],

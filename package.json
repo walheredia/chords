@@ -1,7 +1,7 @@
 {
   "name": "vxv-chords",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "description": "VxV Chords: cancionero en grados con transposición automática",
   "scripts": {
@@ -25,7 +25,9 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-legacy": "^8.2.5",
     "@vitejs/plugin-react": "^6.3.1",
+    "terser": "^5.51.4",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",

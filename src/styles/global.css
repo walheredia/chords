@@ -1187,3 +1187,35 @@ a {
 .song-title .badge {
   vertical-align: middle;
 }
+
+/* ================= Compatibilidad con navegadores viejos ================= */
+@supports not (height: 100dvh) {
+  .app {
+    min-height: 100vh;
+  }
+  .source-input {
+    min-height: 55vh;
+  }
+  .sheet {
+    max-height: 88vh;
+  }
+}
+
+@supports not (background: color-mix(in srgb, red 50%, transparent)) {
+  .tabbar,
+  .live-nav {
+    background: var(--bg);
+  }
+  .problems {
+    background: var(--surface);
+  }
+}
+
+@supports not (inset: 0) {
+  .sheet-backdrop {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
