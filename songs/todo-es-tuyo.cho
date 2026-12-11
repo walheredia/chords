@@ -1,0 +1,55 @@
+{title: Todo es tuyo}
+{original: Tudo é Teu}
+{time: 4/4}
+{keys: A#}
+
+# Estructura armónica en grados (original en Bb).
+# Para completar: escribí la letra en cada renglón y mové cada [grado] antes de su sílaba.
+
+{start_of_verse: Verso}
+[1] [1/3]
+[4]
+[1] [1/3]
+[4]
+{end_of_verse}
+
+{start_of_part: Pre coro}
+[2m]
+[1/3]
+[4] [1/3]
+[2m]
+[1/3]
+[4]
+{end_of_part}
+
+{start_of_chorus: Coro}
+[1]
+[5] [4]
+[6m]
+[5]
+[4]
+{end_of_chorus}
+
+{start_of_part: Final}
+{comment: Repetir el último verso del coro x4, sin acordes}
+{end_of_part}
+
+{start_of_chorus: Coro 2}
+[1]
+[5] [4]
+[6m]
+[3m]
+[4]
+{end_of_chorus}
+
+{start_of_chorus: Coro 3}
+[6m]
+[5/3] [1]
+[5]
+[3m]
+[4]
+{end_of_chorus}
+
+{start_of_part: Final 2}
+{comment: Repetir el último verso del coro x6, sin acordes}
+{end_of_part}
