@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import CapoSelect from '../components/CapoSelect';
 import SongBody from '../components/SongBody';
@@ -22,7 +22,11 @@ export default function LiveScreen() {
   const { getSong } = useCatalog();
   const directors = useDirectors();
   const history = useHistory();
-  const { notation, showDegrees, fontSize, set } = usePrefs();
+  const { notation, showDegrees, liveFontSize, liveFit, set } = usePrefs();
+  const [fitSize, setFitSize] = useState<number | null>(null);
+  const [viewport, setViewport] = useState(() => `${window.innerWidth}x${window.innerHeight}`);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const navigate = useNavigate();
   const [picking, setPicking] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -36,6 +40,47 @@ export default function LiveScreen() {
   }, [index, id]);
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
+  // Recalcular al girar la pantalla o cambiar el tamaño de la ventana.
+  useEffect(() => {
+    const onResize = () => setViewport(`${window.innerWidth}x${window.innerHeight}`);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+    };
+  }, []);
+
+  const currentKey = setlist ? setlist.items[index]?.uid : undefined;
+  const currentCapo = setlist ? setlist.items[index]?.capo : undefined;
+
+  // "Ajustar": busca el tamaño de letra más grande con el que la canción entra entera.
+  useLayoutEffect(() => {
+    const el = bodyRef.current;
+    if (!liveFit || !el) {
+      setFitSize(null);
+      return;
+    }
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const bottom = navRef.current?.offsetHeight ?? 0;
+    const available = window.innerHeight - top - bottom - 12;
+    let lo = FONT_MIN;
+    let hi = FONT_MAX;
+    while (hi - lo > 0.5) {
+      const mid = (lo + hi) / 2;
+      el.style.fontSize = `${mid}px`;
+      if (el.scrollHeight <= available) lo = mid;
+      else hi = mid;
+    }
+    const size = Math.floor(lo * 2) / 2;
+    el.style.fontSize = `${size}px`;
+    setFitSize(size);
+  }, [liveFit, currentKey, currentCapo, showDegrees, notation, viewport, index]);
+
+  const shownSize = liveFit && fitSize ? fitSize : liveFontSize;
+  const resize = (delta: number) =>
+    set({ liveFit: false, liveFontSize: Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(shownSize) + delta)) });
+
   if (setlist === null) return <Navigate to="/repertorios" replace />;
   if (!setlist || !directors) return null;
 
@@ -47,6 +92,7 @@ export default function LiveScreen() {
   const song = getSong(item.songId);
   const director = directors.find((d) => d.id === setlist.directorId);
   const next = setlist.items[index + 1];
+  const prev = index > 0 ? setlist.items[index - 1] : undefined;
   const go = (i: number) => i >= 0 && i < total && navigate(`/vivo/${id}/${i}`, { replace: true });
 
   const showToast = (t: Toast) => {
@@ -128,17 +174,25 @@ export default function LiveScreen() {
         >
           Grados
         </button>
-        <button onClick={() => set({ fontSize: Math.max(FONT_MIN, fontSize - 2) })} aria-label="Letra más chica">
+        <button
+          className={liveFit ? 'on' : ''}
+          aria-pressed={liveFit}
+          onClick={() => set({ liveFit: !liveFit })}
+          title="Ajustar la letra para que la canción entre entera"
+        >
+          Ajustar
+        </button>
+        <button onClick={() => resize(-2)} disabled={shownSize <= FONT_MIN} aria-label="Letra más chica">
           A−
         </button>
-        <button onClick={() => set({ fontSize: Math.min(FONT_MAX, fontSize + 2) })} aria-label="Letra más grande">
+        <button onClick={() => resize(2)} disabled={shownSize >= FONT_MAX} aria-label="Letra más grande">
           A+
         </button>
       </div>
 
       {item.notes && <p className="live-notes">{item.notes}</p>}
 
-      <div className="live-body" style={{ fontSize: fontSize + 2 }}>
+      <div className="live-body" ref={bodyRef} style={{ fontSize: shownSize }}>
         {song ? (
           <>
             {item.capo ? (
@@ -158,19 +212,26 @@ export default function LiveScreen() {
         )}
       </div>
 
-      <nav className="live-nav">
-        <button onClick={() => go(index - 1)} disabled={index === 0}>
-          ‹ Anterior
+      <nav className="live-nav" ref={navRef}>
+        <button onClick={() => go(index - 1)} disabled={!prev} className="live-prev">
+          <small>‹ Anterior</small>
+          <span className="live-nav-title">
+            {prev ? `${getSong(prev.songId)?.title ?? prev.songId} · ${keyName(prev.key, notation)}` : 'Inicio'}
+          </span>
         </button>
+        <div className="live-current" aria-hidden="true">
+          <small>
+            {index + 1} de {total}
+          </small>
+          <span className="live-nav-title">
+            {song?.title ?? item.songId} · {keyName(item.key, notation)}
+          </span>
+        </div>
         <button onClick={() => go(index + 1)} disabled={!next} className="live-next">
-          {next ? (
-            <>
-              <small>Sigue</small>
-              {getSong(next.songId)?.title ?? next.songId} · {keyName(next.key, notation)} ›
-            </>
-          ) : (
-            'Fin'
-          )}
+          <small>Sigue ›</small>
+          <span className="live-nav-title">
+            {next ? `${getSong(next.songId)?.title ?? next.songId} · ${keyName(next.key, notation)}` : 'Fin'}
+          </span>
         </button>
       </nav>
 

@@ -8,6 +8,10 @@ interface PrefsState {
   notation: Notation;
   showDegrees: boolean;
   fontSize: number;
+  /** Tamaño de letra del modo En vivo (aparte del de la vista de canción). */
+  liveFontSize: number;
+  /** En vivo: ajustar la letra para que la canción entre entera en la pantalla. */
+  liveFit: boolean;
   theme: Theme;
   /** Última tonalidad elegida en cada canción (solo en este dispositivo). */
   lastKeys: Record<string, Key>;
@@ -15,8 +19,8 @@ interface PrefsState {
   setLastKey: (songId: string, key: Key) => void;
 }
 
-export const FONT_MIN = 14;
-export const FONT_MAX = 30;
+export const FONT_MIN = 10;
+export const FONT_MAX = 40;
 
 export const usePrefs = create<PrefsState>()(
   persist(
@@ -24,6 +28,8 @@ export const usePrefs = create<PrefsState>()(
       notation: 'american',
       showDegrees: false,
       fontSize: 18,
+      liveFontSize: 20,
+      liveFit: false,
       theme: 'auto',
       lastKeys: {},
       set: (patch) => set(patch),
