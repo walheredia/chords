@@ -6,9 +6,19 @@
       "songId": "la-bondad-de-dios",
       "key": "C",
       "uid": "yrq57o6meq"
+    },
+    {
+      "songId": "es-el",
+      "key": "A",
+      "uid": "tpe8rmq6u3"
+    },
+    {
+      "songId": "permaneceremos",
+      "key": "G",
+      "uid": "tq95ptq8ms"
     }
   ],
-  "updatedAt": "2026-12-11T16:25:58.063Z",
+  "updatedAt": "2026-12-11T17:09:05.716Z",
   "directorId": "qvpvoexkvf",
   "title": "Cuarto de oración"
 }
