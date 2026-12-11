@@ -8,6 +8,11 @@
       "uid": "yrq57o6meq"
     },
     {
+      "songId": "todo-es-tuyo",
+      "key": "A#",
+      "uid": "32oumriwg2"
+    },
+    {
       "songId": "es-el",
       "key": "G",
       "uid": "tpe8rmq6u3"
@@ -17,14 +22,9 @@
       "key": "G",
       "addedLive": true,
       "uid": "2x1k5l5zg6"
-    },
-    {
-      "songId": "todo-es-tuyo",
-      "key": "A#",
-      "uid": "32oumriwg2"
     }
   ],
-  "updatedAt": "2026-12-11T19:23:21.410Z",
+  "updatedAt": "2026-12-11T19:23:35.496Z",
   "directorId": "qvpvoexkvf",
   "title": "Cuarto de oración"
 }
