@@ -1,7 +1,7 @@
 {
   "name": "vxv-chords",
   "private": true,
-  "version": "0.4.6",
+  "version": "0.4.7",
   "type": "module",
   "description": "VxV Chords: cancionero en grados con transposición automática",
   "scripts": {

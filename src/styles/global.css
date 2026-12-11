@@ -1506,3 +1506,70 @@ a {
 .live-nav {
   background: var(--bg);
 }
+
+/* ================= Separación compatible con navegadores viejos =================
+   Chrome viejo (como el de la tablet) no soporta "gap" en flexbox: se usan márgenes. */
+.live-tools,
+.item-actions,
+.inline-form,
+.live-nav,
+.quick-degrees,
+.header-actions,
+.item-main,
+.control-row,
+.button-row,
+.history-chips,
+.chord-row,
+.sheet,
+.sync-status,
+.update-banner,
+.toast {
+  gap: 0;
+}
+
+.live-tools > * + *,
+.item-actions > * + *,
+.quick-degrees > * + * {
+  margin-left: 6px;
+}
+
+.inline-form > * + *,
+.live-nav > * + *,
+.item-main > * + *,
+.update-banner > * + *,
+.toast > * + * {
+  margin-left: 8px;
+}
+
+.header-actions > * + * {
+  margin-left: 16px;
+}
+
+/* Contenedores que pasan de renglón: margen a la derecha y abajo de cada elemento */
+.control-row > *,
+.button-row > *,
+.history-chips > * {
+  margin: 0 8px 8px 0;
+}
+
+.control-row,
+.button-row,
+.history-chips {
+  margin-right: -8px;
+}
+
+.button-row {
+  margin-bottom: 8px;
+}
+
+.chord-row > * {
+  margin: 0 0.6em 0.3em 0;
+}
+
+.sheet > * + * {
+  margin-top: 10px;
+}
+
+.sync-status > * + * {
+  margin-top: 6px;
+}
