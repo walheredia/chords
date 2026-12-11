@@ -1,8 +1,14 @@
 {
   "id": "2026-12-13-zbixh1az1p",
   "date": "2026-12-13",
-  "items": [],
-  "updatedAt": "2026-12-11T16:03:20.411Z",
+  "items": [
+    {
+      "songId": "la-bondad-de-dios",
+      "key": "C",
+      "uid": "xbm0huflrm"
+    }
+  ],
+  "updatedAt": "2026-12-11T16:04:50.290Z",
   "directorId": "qvpvoexkvf",
   "title": "Prueba"
 }
