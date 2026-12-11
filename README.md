@@ -53,6 +53,12 @@ Con el token de GitHub cargado en Ajustes, todo lo que se guarda en el iPhone (r
 
 Si una canción cambia en la compu mientras se edita en el iPhone, Ajustes muestra el conflicto para elegir qué versión queda.
 
+## Extras
+
+- **Capo:** en la canción y en el modo En vivo. Muestra las formas a tocar (suena en G con capo 2 → formas de F). En un repertorio, el capo queda guardado por canción.
+- **PDF:** botón PDF en la canción, o Imprimir / PDF en el repertorio (una página con la lista y una por canción). En el iPhone: Imprimir → Compartir → Guardar en Archivos.
+- **Compartir:** el repertorio como texto para WhatsApp (fecha, director, canciones con tonalidad, capo y notas).
+
 ## Estructura
 
 ```

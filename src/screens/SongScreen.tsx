@@ -1,10 +1,11 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import CapoSelect from '../components/CapoSelect';
 import KeyPicker from '../components/KeyPicker';
 import SongBody from '../components/SongBody';
 import { useDirectors, useHistory } from '../lib/library';
 import { formatShortDate, lastKeysByDirector } from '../lib/setlist';
 import { useCatalog } from '../lib/songs';
-import { keyName, normalizeKey, transposeKey, type Key } from '../lib/transpose';
+import { capoShape, CAPO_MAX, keyName, normalizeKey, transposeKey, type Key } from '../lib/transpose';
 import { FONT_MAX, FONT_MIN, usePrefs } from '../store/prefs';
 
 export default function SongScreen() {
@@ -20,9 +21,15 @@ export default function SongScreen() {
 
   const songKey: Key = normalizeKey(params.get('key') ?? '') ?? lastKeys[song.id] ?? song.keys[0] ?? 'C';
 
+  const capo = Math.min(CAPO_MAX, Math.max(0, Number(params.get('capo')) || 0));
+  const shapeKey = capoShape(songKey, capo);
+
+  const updateParams = (key: Key, newCapo: number) =>
+    setParams(newCapo ? { key, capo: String(newCapo) } : { key }, { replace: true });
+
   const changeKey = (key: Key) => {
     setLastKey(song.id, key);
-    setParams({ key }, { replace: true });
+    updateParams(key, capo);
   };
 
   return (
@@ -32,9 +39,17 @@ export default function SongScreen() {
           <Link to="/" className="back">
             ‹ Canciones
           </Link>
-          <Link to={`/editar/${song.id}`} className="link-button">
-            Editar
-          </Link>
+          <span className="header-actions">
+            <Link
+              to={`/imprimir/cancion/${song.id}?key=${encodeURIComponent(songKey)}${capo ? `&capo=${capo}` : ''}`}
+              className="link-button"
+            >
+              PDF
+            </Link>
+            <Link to={`/editar/${song.id}`} className="link-button">
+              Editar
+            </Link>
+          </span>
         </div>
         <h1>
           {song.title}
@@ -64,6 +79,7 @@ export default function SongScreen() {
           >
             Grados
           </button>
+          <CapoSelect value={capo} onChange={(c) => updateParams(songKey, c)} />
           <div className="stepper" aria-label="Tamaño de letra">
             <button onClick={() => set({ fontSize: Math.max(FONT_MIN, fontSize - 2) })} aria-label="Letra más chica">
               A−
@@ -97,7 +113,13 @@ export default function SongScreen() {
       })()}
 
       <div style={{ fontSize }}>
-        <SongBody song={song} songKey={songKey} notation={notation} showDegrees={showDegrees} />
+        {capo > 0 && (
+          <p className="capo-note">
+            Suena en <strong>{keyName(songKey, notation)}</strong> · Capo {capo} · formas de{' '}
+            <strong>{keyName(shapeKey, notation)}</strong>
+          </p>
+        )}
+        <SongBody song={song} songKey={shapeKey} notation={notation} showDegrees={showDegrees} />
       </div>
     </div>
   );

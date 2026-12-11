@@ -19,6 +19,8 @@ export interface SetlistItem {
   key: Key;
   notes?: string;
   addedLive?: boolean;
+  /** Traste del capo (0 o vacío = sin capo). */
+  capo?: number;
 }
 
 export interface Setlist {
@@ -129,6 +131,22 @@ export function updateItem(s: Setlist, index: number, patch: Partial<Omit<Setlis
     s,
     s.items.map((it, i) => (i === index ? { ...it, ...patch } : it)),
   );
+}
+
+// ---------- Compartir ----------
+
+/** Texto del repertorio para mandar por WhatsApp. */
+export function setlistShareText(
+  s: Setlist,
+  opts: { director?: string; title: (songId: string) => string; key: (k: SetlistItem['key']) => string },
+): string {
+  const head = [formatLongDate(s.date), s.title, opts.director].filter(Boolean).join(' · ');
+  const lines = s.items.map((it, i) => {
+    const capo = it.capo ? ` (capo ${it.capo})` : '';
+    const notes = it.notes ? ` — ${it.notes}` : '';
+    return `${i + 1}. ${opts.title(it.songId)} · ${opts.key(it.key)}${capo}${notes}`;
+  });
+  return [head, '', ...lines].join('\n');
 }
 
 // ---------- Historial ----------

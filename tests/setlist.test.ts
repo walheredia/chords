@@ -121,3 +121,27 @@ describe('mezcla repositorio + teléfono', () => {
     expect(past.map((s) => s.id)).toEqual(['z']);
   });
 });
+
+import { setlistShareText } from '../src/lib/setlist';
+
+describe('compartir repertorio', () => {
+  it('arma el texto para WhatsApp', () => {
+    const s = base({
+      title: 'Reunión de la mañana',
+      items: [
+        { uid: '1', songId: 'bondad', key: 'G', capo: 2 },
+        { uid: '2', songId: 'senor', key: 'D', notes: 'solo voces al final' },
+      ],
+    });
+    const text = setlistShareText(s, {
+      director: 'Darío',
+      title: (id) => ({ bondad: 'La bondad de Dios', senor: 'Él es Señor' })[id]!,
+      key: (k) => k,
+    });
+    expect(text).toBe(
+      'Domingo 13 de diciembre · Reunión de la mañana · Darío\n\n' +
+        '1. La bondad de Dios · G (capo 2)\n' +
+        '2. Él es Señor · D — solo voces al final',
+    );
+  });
+});

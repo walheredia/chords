@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import CapoSelect from '../components/CapoSelect';
 import SongBody from '../components/SongBody';
 import SongPicker from '../components/SongPicker';
 import { saveSetlist, useDirectors, useHistory, useSetlist } from '../lib/library';
-import { addItem, insertItemAt, removeItem, suggestKey, type SetlistItem } from '../lib/setlist';
+import { addItem, insertItemAt, removeItem, suggestKey, updateItem, type SetlistItem } from '../lib/setlist';
 import { useCatalog } from '../lib/songs';
-import { keyName } from '../lib/transpose';
+import { capoShape, keyName } from '../lib/transpose';
 import { useWakeLock } from '../lib/useWakeLock';
 import { FONT_MAX, FONT_MIN, usePrefs } from '../store/prefs';
 
@@ -104,7 +105,10 @@ export default function LiveScreen() {
           </span>
           <strong>{song?.title ?? item.songId}</strong>
         </div>
-        <span className="live-key">{keyName(item.key, notation)}</span>
+        <span className="live-key">
+          {keyName(item.key, notation)}
+          {item.capo ? <small>capo {item.capo}</small> : null}
+        </span>
       </header>
 
       <div className="live-tools">
@@ -112,6 +116,11 @@ export default function LiveScreen() {
         <button className="danger" onClick={removeCurrent}>
           Quitar
         </button>
+        <CapoSelect
+          className="live-capo"
+          value={item.capo ?? 0}
+          onChange={(capo) => void saveSetlist(updateItem(setlist, index, { capo: capo || undefined }))}
+        />
         <button
           className={showDegrees ? 'on' : ''}
           aria-pressed={showDegrees}
@@ -131,7 +140,19 @@ export default function LiveScreen() {
 
       <div className="live-body" style={{ fontSize: fontSize + 2 }}>
         {song ? (
-          <SongBody song={song} songKey={item.key} notation={notation} showDegrees={showDegrees} />
+          <>
+            {item.capo ? (
+              <p className="capo-note">
+                Capo {item.capo} · formas de <strong>{keyName(capoShape(item.key, item.capo), notation)}</strong>
+              </p>
+            ) : null}
+            <SongBody
+              song={song}
+              songKey={capoShape(item.key, item.capo ?? 0)}
+              notation={notation}
+              showDegrees={showDegrees}
+            />
+          </>
         ) : (
           <p className="empty">Esta canción ya no está en el cancionero.</p>
         )}

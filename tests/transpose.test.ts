@@ -85,3 +85,11 @@ describe('tonalidades', () => {
     expect(normalizeKey('H')).toBeNull();
   });
 });
+
+import { capoShape } from '../src/lib/transpose';
+
+describe('capo', () => {
+  it('suena en G con capo 2 → formas de F', () => expect(capoShape('G', 2)).toBe('F'));
+  it('suena en C con capo 3 → formas de A', () => expect(capoShape('C', 3)).toBe('A'));
+  it('sin capo, mismas formas', () => expect(capoShape('D', 0)).toBe('D'));
+});

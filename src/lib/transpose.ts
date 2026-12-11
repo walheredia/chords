@@ -121,6 +121,16 @@ export function transposeKey(key: Key, semitones: number): Key {
   return KEYS[mod12(KEYS.indexOf(key) + semitones)];
 }
 
+/**
+ * Con capo, qué formas de acordes se tocan para que suene en `key`.
+ * Ej.: suena en G con capo 2 → se tocan formas de F.
+ */
+export function capoShape(key: Key, capo: number): Key {
+  return transposeKey(key, -capo);
+}
+
+export const CAPO_MAX = 9;
+
 const FLAT_TO_SHARP: Record<string, Key> = { Db: 'C#', Eb: 'D#', Gb: 'F#', Ab: 'G#', Bb: 'A#', Cb: 'B', Fb: 'E' };
 
 /** Acepta "C", "c#", "Bb", etc. y devuelve la tonalidad con sostenidos, o null. */

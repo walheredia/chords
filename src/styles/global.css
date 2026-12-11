@@ -1221,3 +1221,181 @@ a {
     left: 0;
   }
 }
+
+/* ================= Etapa 4 ================= */
+
+.control-row {
+  flex-wrap: wrap;
+}
+
+.capo-select {
+  width: auto;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 28px 8px 10px;
+  border-radius: 8px;
+}
+
+.capo-select.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.capo-note {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.capo-note strong {
+  color: var(--accent);
+}
+
+.live-key small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.live-tools .live-capo {
+  flex: none;
+  padding: 6px 26px 6px 10px;
+  font-size: 14px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 16px;
+}
+
+/* ---------- Vista de impresión ---------- */
+.print-content {
+  padding-bottom: 32px;
+}
+
+.print-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 8px) 0 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.print-cover h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+
+.print-cover p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.print-cover ol {
+  margin: 0 0 24px;
+  padding-left: 22px;
+  line-height: 1.7;
+}
+
+.print-cover strong,
+.print-key {
+  color: var(--accent);
+}
+
+.print-song {
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+
+.print-song header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 2px solid var(--text);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+.print-song h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.print-key {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.print-meta,
+.print-notes {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.print-notes {
+  font-style: italic;
+}
+
+.print-page .song-body {
+  column-count: 2;
+  column-gap: 32px;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  :root,
+  :root[data-theme='dark'] {
+    --bg: #fff;
+    --surface: #fff;
+    --border: #ccc;
+    --text: #000;
+    --muted: #555;
+    --accent: #1f5a50;
+    color-scheme: light;
+  }
+
+  .no-print,
+  .tabbar,
+  .update-banner {
+    display: none !important;
+  }
+
+  .content {
+    padding: 0 !important;
+    max-width: none;
+  }
+
+  .print-cover {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-song {
+    page-break-before: auto;
+    break-inside: auto;
+    margin-bottom: 0;
+  }
+
+  .print-song + .print-song {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-song header {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}

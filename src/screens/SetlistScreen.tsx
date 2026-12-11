@@ -10,6 +10,7 @@ import {
   lastTimeFor,
   moveItem,
   removeItem,
+  setlistShareText,
   suggestKey,
   updateItem,
   type Setlist,
@@ -34,6 +35,23 @@ export default function SetlistScreen() {
 
   const save = (s: Setlist) => saveSetlist(s);
   const current = { id: setlist.id, date: setlist.date };
+
+  const share = async () => {
+    const text = setlistShareText(setlist, {
+      director: directors.find((d) => d.id === setlist.directorId)?.name,
+      title: (songId) => getSong(songId)?.title ?? songId,
+      key: (k) => keyName(k, notation),
+    });
+    try {
+      if (navigator.share) {
+        await navigator.share({ text });
+        return;
+      }
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return;
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  };
 
   const remove = async () => {
     if (!confirm(`¿Eliminar el repertorio del ${formatLongDate(setlist.date).toLowerCase()}?`)) return;
@@ -101,6 +119,7 @@ export default function SetlistScreen() {
                       : setlist.directorId
                         ? 'Primera vez con este director'
                         : ''}
+                    {it.capo ? <span className="badge">capo {it.capo}</span> : null}
                     {it.addedLive && <span className="badge">en vivo</span>}
                   </span>
                 </div>
@@ -163,6 +182,17 @@ export default function SetlistScreen() {
           </Link>
         )}
       </div>
+
+      {setlist.items.length > 0 && (
+        <div className="button-row">
+          <button className="secondary-button" onClick={share}>
+            Compartir (WhatsApp)
+          </button>
+          <Link to={`/imprimir/repertorio/${setlist.id}`} className="secondary-button">
+            Imprimir / PDF
+          </Link>
+        </div>
+      )}
 
       <button className="link-button danger delete-setlist" onClick={remove}>
         Eliminar repertorio
