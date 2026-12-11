@@ -1,55 +1,94 @@
-{title: Todo es tuyo}
+
+{title: Todo es Tuyo}
 {original: Tudo é Teu}
 {time: 4/4}
-{keys: A#}
-
-# Estructura armónica en grados (original en Bb).
-# Para completar: escribí la letra en cada renglón y mové cada [grado] antes de su sílaba.
+{keys: Bb}
 
 {start_of_verse: Verso}
-[1] [1/3]
-[4]
-[1] [1/3]
-[4]
+[1]Cristo, manso y humilde
+[4]Se sentó a la mesa
+[1]El Hijo de Dios se hizo carne
+[4]Y se sentó a la mesa
 {end_of_verse}
 
 {start_of_part: Pre coro}
-[2m]
-[1/3]
-[4] [1/3]
-[2m]
-[1/3]
-[4]
+[2m]Y Él partió el pan
+[1/3]Él sirvió el vino
+[4]Nos dio plena comunión
+[2m]Y el velo se rasgó
+[1/3]Abrió un camino vivo
+[4]Tenemos plena comunión
 {end_of_part}
 
-{start_of_chorus: Coro}
-[1]
-[5] [4]
-[6m]
-[5]
-[4]
+{start_of_chorus: Coro 1}
+[1]Todo lo que tengo es Tuyo, Cristo
+[4]Todo lo que soy es Tuyo, Hijo
+[b6]Mi casa, mi dinero
+[5]Mi destino por entero
+[4]Todo es Tuyo
 {end_of_chorus}
 
-{start_of_part: Final}
-{comment: Repetir el último verso del coro x4, sin acordes}
+{start_of_verse: Verso}
+[1]Cristo, manso y humilde
+[4]Se sentó a la mesa
+[1]El Hijo de Dios se hizo carne
+[4]Y se sentó a la mesa
+{end_of_verse}
+
+{start_of_part: Pre coro}
+[2m]Y Él partió el pan
+[1/3]Él sirvió el vino
+[4]Nos dio plena comunión
+[1/3]
+[2m]Y el velo se rasgó
+[1/3]Abrió un camino vivo
+[4]Tenemos plena comunión
 {end_of_part}
 
 {start_of_chorus: Coro 2}
-[1]
-[5] [4]
-[6m]
-[3m]
-[4]
+[1]Todo lo que tengo es Tuyo, Cristo
+[5]Todo lo que soy [4]es Tuyo, Hijo
+[6m]Mi casa, mi dinero
+[5]Mi destino por entero
+[4]Todo es Tuyo
 {end_of_chorus}
 
+{start_of_chorus: Coro 2}
+[1]Todo lo que tengo es Tuyo, Cristo
+[5]Todo lo que soy [4]es Tuyo, Hijo
+[6m]Mi casa, mi dinero
+[5]Mi destino por entero
+[4]Todo es Tuyo
+{end_of_chorus}
+
+{start_of_part: Final}
+Todo es Tuyo
+Todo es Tuyo
+Todo es Tuyo
+Todo es Tuyo
+{end_of_part}
+
 {start_of_chorus: Coro 3}
-[6m]
-[5/3] [1]
-[5]
-[3m]
-[4]
+[1]Todo lo que tengo es Tuyo, Cristo
+[5]Todo lo que soy [4]es Tuyo, Hijo
+[6m]Mi casa, mi dinero
+[3m]Mi destino por entero
+[4]Todo es Tuyo
+{end_of_chorus}
+
+{start_of_chorus: Coro 4}
+[6m]Todo lo que tengo es Tuyo, Cristo
+[5/3]Todo lo que soy [1]es Tuyo, Hijo
+[5]Mi casa, mi dinero
+[3m]Mi destino por entero
+[4]Todo es Tuyo
 {end_of_chorus}
 
 {start_of_part: Final 2}
-{comment: Repetir el último verso del coro x6, sin acordes}
+Todo es Tuyo
+Todo es Tuyo
+Todo es Tuyo
+Todo es Tuyo
+Todo es Tuyo
+Todo es Tuyo
 {end_of_part}
