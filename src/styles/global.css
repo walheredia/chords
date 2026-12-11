@@ -1399,3 +1399,40 @@ a {
     break-after: avoid;
   }
 }
+
+/* Compases: [4] / / / | [5] / / / | */
+.bars-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 0.3em;
+  margin-bottom: 0.5em;
+}
+
+.measure {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.bar-piece {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.bars-row .ch {
+  min-height: 0;
+  padding-right: 0.3em;
+}
+
+.beats {
+  color: var(--muted);
+  letter-spacing: 0.25em;
+  padding-right: 0.2em;
+}
+
+.bar-line {
+  color: var(--muted);
+  font-weight: 300;
+  padding: 0 0.45em 0 0.15em;
+}

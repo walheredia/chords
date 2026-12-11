@@ -79,6 +79,42 @@ function toWords(segments: Segment[]): Piece[][] {
 function LineView({ line, label, showDegrees }: LineProps) {
   if (line.type === 'comment') return <p className="comment">{line.text}</p>;
 
+  if (line.type === 'bars') {
+    // Agrupa por compás para que un compás no se corte al pasar de renglón.
+    const measures: Segment[][] = [[]];
+    for (const seg of line.segments) {
+      const parts = seg.text.split(/(\|)/);
+      parts.forEach((text, i) => {
+        if (text === '|') {
+          measures[measures.length - 1].push({ text: '|' });
+          measures.push([]);
+        } else if (i === 0) {
+          measures[measures.length - 1].push({ ...seg, text });
+        } else if (text) {
+          measures[measures.length - 1].push({ text });
+        }
+      });
+    }
+    return (
+      <div className="bars-row">
+        {measures
+          .filter((m) => m.length)
+          .map((m, mi) => (
+            <span className="measure" key={mi}>
+              {m.map((p, pi) => (
+                <span key={pi} className="bar-piece">
+                  {p.chordRaw !== undefined && (
+                    <ChordLabel degree={p.chord} raw={p.chordRaw} label={label} showDegrees={showDegrees} />
+                  )}
+                  {p.text.trim() && <span className={p.text.trim() === '|' ? 'bar-line' : 'beats'}>{p.text.trim()}</span>}
+                </span>
+              ))}
+            </span>
+          ))}
+      </div>
+    );
+  }
+
   if (line.type === 'chords') {
     return (
       <div className="chord-row">

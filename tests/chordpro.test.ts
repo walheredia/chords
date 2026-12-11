@@ -80,3 +80,19 @@ describe('parseChordPro', () => {
     });
   });
 });
+
+describe('compases', () => {
+  it('reconoce una línea de compases con barras y tiempos', () => {
+    const { song, issues } = parseChordPro('{title: x}\n[4] / / / | [5] / / / | [6m] / / [5/3] |', 'compases');
+    expect(issues).toEqual([]);
+    const line = song.sections[0].lines[0];
+    expect(line.type).toBe('bars');
+    if (line.type === 'bars') {
+      expect(line.segments.filter((s) => s.chord).map((s) => s.chordRaw)).toEqual(['4', '5', '6m', '5/3']);
+    }
+  });
+  it('una línea con letra sigue siendo letra', () => {
+    const { song } = parseChordPro('{title: x}\n[4]Hola / chau', 'x');
+    expect(song.sections[0].lines[0].type).toBe('lyric');
+  });
+});

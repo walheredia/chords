@@ -20,6 +20,8 @@ export interface Segment {
 export type Line =
   | { type: 'lyric'; segments: Segment[] }
   | { type: 'chords'; chords: Degree[] }
+  /** Compases: [4] / / / | [5] / / / | */
+  | { type: 'bars'; segments: Segment[] }
   | { type: 'comment'; text: string };
 
 export interface Section {
@@ -172,8 +174,13 @@ function parseLyricLine(line: string, lineNo: number, issues: ParseIssue[]): Lin
   }
   pushText(line.slice(lastIndex));
 
+  const hasChords = segments.some((s) => s.chordRaw !== undefined);
   const hasLyrics = segments.some((s) => s.text.trim() !== '');
-  if (!hasLyrics && segments.some((s) => s.chordRaw !== undefined)) {
+  // Solo acordes con barras y tiempos ("/", "|", "%"): es una línea de compases.
+  if (hasChords && hasLyrics && segments.every((s) => /^[\s/|%.]*$/.test(s.text))) {
+    return { type: 'bars', segments };
+  }
+  if (!hasLyrics && hasChords) {
     return {
       type: 'chords',
       chords: segments.map((s) => s.chord).filter((c): c is Degree => !!c),
