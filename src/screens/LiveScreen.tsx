@@ -158,22 +158,6 @@ export default function LiveScreen() {
       </header>
 
       <div className="live-tools">
-        <button onClick={() => setPicking(true)}>+ Agregar</button>
-        <button className="danger" onClick={removeCurrent}>
-          Quitar
-        </button>
-        <CapoSelect
-          className="live-capo"
-          value={item.capo ?? 0}
-          onChange={(capo) => void saveSetlist(updateItem(setlist, index, { capo: capo || undefined }))}
-        />
-        <button
-          className={showDegrees ? 'on' : ''}
-          aria-pressed={showDegrees}
-          onClick={() => set({ showDegrees: !showDegrees })}
-        >
-          Grados
-        </button>
         <button
           className={liveFit ? 'on' : ''}
           aria-pressed={liveFit}
@@ -188,6 +172,27 @@ export default function LiveScreen() {
         <button onClick={() => resize(2)} disabled={shownSize >= FONT_MAX} aria-label="Letra más grande">
           A+
         </button>
+        <button
+          className={showDegrees ? 'on' : ''}
+          aria-pressed={showDegrees}
+          onClick={() => set({ showDegrees: !showDegrees })}
+        >
+          Grados
+        </button>
+        <button onClick={() => setPicking(true)}>+ Agregar</button>
+        <button
+          className="danger"
+          onClick={() => {
+            if (confirm(`¿Quitar "${song?.title ?? 'esta canción'}" del repertorio?`)) void removeCurrent();
+          }}
+        >
+          Quitar
+        </button>
+        <CapoSelect
+          className="live-capo"
+          value={item.capo ?? 0}
+          onChange={(capo) => void saveSetlist(updateItem(setlist, index, { capo: capo || undefined }))}
+        />
       </div>
 
       {item.notes && <p className="live-notes">{item.notes}</p>}
