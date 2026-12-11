@@ -50,7 +50,8 @@ export async function queueEverything() {
 let timer: number | undefined;
 let running: Promise<void> | null = null;
 
-export function scheduleSync(delay = 1500) {
+/** Espera unos segundos tras el último cambio para subir todo junto en menos commits. */
+export function scheduleSync(delay = 8000) {
   window.clearTimeout(timer);
   timer = window.setTimeout(() => void runSync(), delay);
 }
@@ -233,7 +234,11 @@ export function startAutoSync() {
   autoStarted = true;
   const kick = () => scheduleSync(500);
   window.addEventListener('online', kick);
-  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && kick());
+  document.addEventListener('visibilitychange', () => {
+    // Al volver a la app: traer novedades. Al salir: subir lo pendiente sin esperar.
+    if (document.visibilityState === 'visible') kick();
+    else void runSync();
+  });
   kick();
 }
 

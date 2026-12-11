@@ -230,7 +230,7 @@ export default function SettingsScreen() {
         <p>
           VxV Chords · {songs.length} {songs.length === 1 ? 'canción' : 'canciones'}
         </p>
-        <p className="muted">Versión {__APP_VERSION__} · {__BUILD_DATE__}</p>
+        <p className="muted">Versión {__APP_VERSION__} · {__BUILD_ID__}</p>
       </section>
     </div>
   );

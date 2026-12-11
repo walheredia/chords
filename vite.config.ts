@@ -2,13 +2,31 @@ import { defineConfig } from 'vitest/config';
 import legacy from '@vitejs/plugin-legacy';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 
-/** Identificador de esta publicación (cambia en cada build). */
-const BUILD_ID = Date.now().toString(36);
+/**
+ * Identificador de la versión de la app: un hash del código y las canciones.
+ * Solo cambia cuando cambia algo de eso (no cuando cambian los repertorios en data/).
+ */
+function hashFiles(paths: string[]): string {
+  const h = createHash('sha256');
+  const walk = (p: string) => {
+    if (!existsSync(p)) return;
+    if (statSync(p).isDirectory()) {
+      for (const f of readdirSync(p).sort()) walk(join(p, f));
+    } else {
+      h.update(p).update(readFileSync(p));
+    }
+  };
+  paths.forEach(walk);
+  return h.digest('hex').slice(0, 10);
+}
+
+const BUILD_ID = hashFiles(['src', 'songs', 'public', 'index.html', 'package.json', 'vite.config.ts']);
 
 /**
  * Publica data.json con los repertorios y directores del repositorio.
@@ -41,7 +59,6 @@ export default defineConfig({
   base: '/chords/',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
-    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
     __BUILD_ID__: JSON.stringify(BUILD_ID),
   },
   plugins: [

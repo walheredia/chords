@@ -1,33 +1,27 @@
 /**
- * Une los datos del repositorio (data/) con los del teléfono (IndexedDB)
- * y los expone como hooks de React que se actualizan solos.
+ * Repertorios y directores guardados en el teléfono (IndexedDB), como hooks de React.
+ * Los del repositorio llegan por data.json (siteData.ts) y por la sincronización con GitHub (sync.ts);
+ * no van dentro de la app, así un cambio de repertorio no genera una versión nueva.
  */
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo } from 'react';
-import repoDirectors from '../../data/directors.json';
 import { db, requestPersistence } from './db';
 import { keyHistory, mergeById, now, uid, type Director, type Setlist } from './setlist';
 import { queueDirectors, queueSetlist } from './sync';
-
-const repoSetlistFiles = import.meta.glob('/data/setlists/*.json', { eager: true, import: 'default' }) as Record<
-  string,
-  Setlist
->;
-const repoSetlists = Object.values(repoSetlistFiles);
 
 export function useDirectors(): Director[] | undefined {
   const local = useLiveQuery(() => db.directors.toArray(), []);
   return useMemo(
     () =>
       local &&
-      mergeById(repoDirectors as Director[], local).sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' })),
+      mergeById([], local).sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' })),
     [local],
   );
 }
 
 export function useSetlists(): Setlist[] | undefined {
   const local = useLiveQuery(() => db.setlists.toArray(), []);
-  return useMemo(() => local && mergeById(repoSetlists, local), [local]);
+  return useMemo(() => local && mergeById([], local), [local]);
 }
 
 export function useSetlist(id: string): Setlist | undefined | null {
