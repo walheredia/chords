@@ -1,7 +1,14 @@
 {
   "id": "2026-12-13-vnfh7j67wu",
   "date": "2026-12-12",
-  "items": [],
-  "updatedAt": "2026-12-11T16:25:40.822Z",
-  "directorId": "qvpvoexkvf"
+  "items": [
+    {
+      "songId": "la-bondad-de-dios",
+      "key": "C",
+      "uid": "yrq57o6meq"
+    }
+  ],
+  "updatedAt": "2026-12-11T16:25:58.063Z",
+  "directorId": "qvpvoexkvf",
+  "title": "Cuarto de oración"
 }
