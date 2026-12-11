@@ -4,7 +4,7 @@ import SongBody from '../components/SongBody';
 import SongPicker from '../components/SongPicker';
 import { saveSetlist, useDirectors, useHistory, useSetlist } from '../lib/library';
 import { addItem, insertItemAt, removeItem, suggestKey, type SetlistItem } from '../lib/setlist';
-import { getSong } from '../lib/songs';
+import { useCatalog } from '../lib/songs';
 import { keyName } from '../lib/transpose';
 import { useWakeLock } from '../lib/useWakeLock';
 import { FONT_MAX, FONT_MIN, usePrefs } from '../store/prefs';
@@ -18,6 +18,7 @@ export default function LiveScreen() {
   const { id = '', n = '0' } = useParams();
   const index = Number(n) || 0;
   const setlist = useSetlist(id);
+  const { getSong } = useCatalog();
   const directors = useDirectors();
   const history = useHistory();
   const { notation, showDegrees, fontSize, set } = usePrefs();

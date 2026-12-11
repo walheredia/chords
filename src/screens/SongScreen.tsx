@@ -3,7 +3,7 @@ import KeyPicker from '../components/KeyPicker';
 import SongBody from '../components/SongBody';
 import { useDirectors, useHistory } from '../lib/library';
 import { formatShortDate, lastKeysByDirector } from '../lib/setlist';
-import { getSong } from '../lib/songs';
+import { useCatalog } from '../lib/songs';
 import { keyName, normalizeKey, transposeKey, type Key } from '../lib/transpose';
 import { FONT_MAX, FONT_MIN, usePrefs } from '../store/prefs';
 
@@ -11,11 +11,12 @@ export default function SongScreen() {
   const { id = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const { notation, showDegrees, fontSize, lastKeys, set, setLastKey } = usePrefs();
+  const { getSong, edited, ready } = useCatalog();
   const song = getSong(id);
   const history = useHistory();
   const directors = useDirectors();
 
-  if (!song) return <Navigate to="/" replace />;
+  if (!song) return ready ? <Navigate to="/" replace /> : null;
 
   const songKey: Key = normalizeKey(params.get('key') ?? '') ?? lastKeys[song.id] ?? song.keys[0] ?? 'C';
 
@@ -27,10 +28,18 @@ export default function SongScreen() {
   return (
     <div className="screen song-screen">
       <header className="song-header">
-        <Link to="/" className="back">
-          ‹ Canciones
-        </Link>
-        <h1>{song.title}</h1>
+        <div className="title-row">
+          <Link to="/" className="back">
+            ‹ Canciones
+          </Link>
+          <Link to={`/editar/${song.id}`} className="link-button">
+            Editar
+          </Link>
+        </div>
+        <h1>
+          {song.title}
+          {edited.has(song.id) && <span className="badge">editada en el iPhone</span>}
+        </h1>
         <p className="song-meta">
           {[song.original, song.artist, song.tempo && `♩= ${song.tempo}`, song.time].filter(Boolean).join(' · ')}
         </p>

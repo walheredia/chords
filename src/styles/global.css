@@ -630,7 +630,8 @@ a {
   margin: 4px 0 16px;
 }
 
-.form-grid label {
+.form-grid label,
+.form-grid .director-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1055,4 +1056,134 @@ a {
   background: var(--accent);
   color: #fff;
   font-weight: 600;
+}
+
+/* Campo de nuevo director dentro de la grilla: el input ocupa todo el ancho y los botones van abajo */
+.form-grid .inline-form {
+  flex-wrap: wrap;
+}
+
+.form-grid .inline-form .text-input {
+  flex: 1 1 100%;
+}
+
+.inline-form .text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-grid .director-field:has(.inline-form) {
+  grid-column: 1 / -1;
+}
+
+/* ================= Etapa 3 ================= */
+
+.sync-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+
+.sync-status .ok {
+  color: var(--accent);
+}
+
+.sync-status .secondary-button {
+  margin-top: 4px;
+}
+
+.conflict {
+  padding: 12px;
+  border: 1px solid var(--danger);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.conflict p {
+  margin: 0;
+}
+
+.token-box summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 16px;
+  padding: 6px 0;
+}
+
+.token-box ol {
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.editor .segmented {
+  margin-bottom: 8px;
+}
+
+.quick-degrees {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+}
+
+.quick-degrees button {
+  flex: none;
+  min-width: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.source-input {
+  width: 100%;
+  min-height: 55dvh;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: 15px/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+  resize: vertical;
+}
+
+.source-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.editor-preview {
+  font-size: 18px;
+  padding: 4px 0;
+}
+
+.editor-preview h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.problems {
+  margin: 10px 0 0;
+  padding: 10px 12px 10px 28px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.editor-help code {
+  font-size: 13px;
+}
+
+.song-header h1 .badge,
+.song-title .badge {
+  vertical-align: middle;
 }

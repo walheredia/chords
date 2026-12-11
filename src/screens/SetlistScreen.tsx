@@ -14,13 +14,14 @@ import {
   updateItem,
   type Setlist,
 } from '../lib/setlist';
-import { getSong } from '../lib/songs';
+import { useCatalog } from '../lib/songs';
 import { KEYS, keyName, type Key } from '../lib/transpose';
 import { usePrefs } from '../store/prefs';
 
 export default function SetlistScreen() {
   const { id = '' } = useParams();
   const setlist = useSetlist(id);
+  const { getSong } = useCatalog();
   const directors = useDirectors();
   const history = useHistory();
   const notation = usePrefs((s) => s.notation);
@@ -59,14 +60,14 @@ export default function SetlistScreen() {
             onChange={(e) => e.target.value && save({ ...setlist, date: e.target.value, updatedAt: new Date().toISOString() })}
           />
         </label>
-        <label>
+        <div className="director-field">
           <span>Director</span>
           <DirectorSelect
             directors={directors}
             value={setlist.directorId}
             onChange={(directorId) => save({ ...setlist, directorId, updatedAt: new Date().toISOString() })}
           />
-        </label>
+        </div>
         <label className="wide">
           <span>Título (opcional)</span>
           <input

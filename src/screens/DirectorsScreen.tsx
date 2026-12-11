@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createDirector, saveDirector, useDirectors, useHistory } from '../lib/library';
 import { formatShortDate, type Director } from '../lib/setlist';
-import { getSong } from '../lib/songs';
+import { useCatalog } from '../lib/songs';
 import { keyName } from '../lib/transpose';
 import { usePrefs } from '../store/prefs';
 
 export default function DirectorsScreen() {
   const directors = useDirectors();
+  const { getSong } = useCatalog();
   const history = useHistory();
   const notation = usePrefs((s) => s.notation);
   const [name, setName] = useState('');

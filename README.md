@@ -49,7 +49,9 @@ Si una canción tiene un grado inválido, `npm test` lo indica con el número de
 
 Desde la app (pestaña Repertorios): fecha, director y canciones con la tonalidad de ese día. Al agregar una canción, la app propone la última tonalidad que usó ese director. En modo En vivo se pueden agregar canciones (entran después de la actual) y quitar (con Deshacer).
 
-Los repertorios y directores se guardan en el iPhone. Para respaldarlos: Ajustes → Exportar respaldo (se guarda en Archivos o iCloud Drive). En la etapa 3 se van a subir solos a este repositorio, en `data/`.
+Con el token de GitHub cargado en Ajustes, todo lo que se guarda en el iPhone (repertorios, directores y canciones editadas o nuevas) se sube solo a este repositorio: `data/setlists/`, `data/directors.json` y `songs/`. Antes de editar en la compu, hacé `git pull`.
+
+Si una canción cambia en la compu mientras se edita en el iPhone, Ajustes muestra el conflicto para elegir qué versión queda.
 
 ## Estructura
 

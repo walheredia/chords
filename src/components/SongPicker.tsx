@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Song } from '../lib/chordpro';
 import { formatShortDate, type KeyHistoryEntry } from '../lib/setlist';
-import { searchSongs } from '../lib/songs';
+import { useCatalog } from '../lib/songs';
 import { keyName, type Key, type Notation } from '../lib/transpose';
 
 interface Props {
@@ -16,7 +16,8 @@ interface Props {
 export default function SongPicker({ title, notation, suggest, onPick, onClose }: Props) {
   const [query, setQuery] = useState('');
   const input = useRef<HTMLInputElement>(null);
-  const results = searchSongs(query);
+  const { search } = useCatalog();
+  const results = search(query);
 
   useEffect(() => {
     input.current?.focus();
