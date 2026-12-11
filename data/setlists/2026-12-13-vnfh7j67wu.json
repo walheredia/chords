@@ -11,9 +11,15 @@
       "songId": "es-el",
       "key": "G",
       "uid": "tpe8rmq6u3"
+    },
+    {
+      "songId": "permaneceremos",
+      "key": "G",
+      "addedLive": true,
+      "uid": "2x1k5l5zg6"
     }
   ],
-  "updatedAt": "2026-12-11T17:49:10.532Z",
+  "updatedAt": "2026-12-11T17:49:19.926Z",
   "directorId": "qvpvoexkvf",
   "title": "Cuarto de oración"
 }
