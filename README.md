@@ -1,0 +1,58 @@
+# VxV Chords
+
+Cancionero en grados con transposición automática. Web app instalable (PWA) para iPhone.
+
+App publicada: https://walheredia.github.io/chords/
+
+## Uso diario
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor local en http://localhost:5173/chords/ |
+| `npm run dev -- --host` | Igual, accesible desde el iPhone en la misma Wi-Fi |
+| `npm test` | Corre todas las pruebas (motor, lector y canciones) |
+| `npm run songs` | Valida solo las canciones |
+| `npm run new-song "Título"` | Crea `songs/titulo.cho` con la plantilla |
+| `npm run build` | Arma la app en `dist/` |
+
+Publicar: `git add . && git commit -m "mensaje" && git push`. GitHub Actions prueba, arma y publica en 1 a 2 minutos.
+
+## Cómo escribir una canción
+
+Cada canción es un archivo `.cho` en `songs/`. El grado va entre corchetes justo antes de la sílaba donde cae.
+
+```
+{title: La bondad de Dios}
+{original: Goodness of God}
+{artist: Bethel}
+{tempo: 57}
+{time: 4/4}
+{keys: C G}
+
+{start_of_verse: Verso}
+Te [1]amo Dios
+Tu a[4]mor nunca me [1]falla
+{end_of_verse}
+```
+
+- **Grados:** `1` a `7` de la escala mayor. Menor: `6m`. Alteraciones: `b7`, `#4`.
+- **Calidades:** `7`, `m7`, `maj7`, `sus2`, `sus4`, `add9`, `dim`, `aug`.
+- **Bajo:** se cuenta desde el acorde. `5/3` = acorde 5 con su tercera en el bajo (en C: G/B).
+- **Secciones:** `{start_of_verse: Verso}`, `{start_of_chorus: Coro}`, `{start_of_bridge: Puente}`, `{start_of_part: Intro}` y su `{end_of_...}`.
+- **Línea solo de acordes:** `[1] [4] [6m] [5]`.
+- **Indicaciones:** `{comment: x2}`.
+- **Canciones en menor:** con grados de la relativa mayor (la tónica es `6m`).
+
+Si una canción tiene un grado inválido, `npm test` lo indica con el número de línea y no se publica.
+
+## Estructura
+
+```
+songs/              canciones .cho
+src/lib/            transpose.ts (motor), chordpro.ts (lector), songs.ts (carga)
+src/components/     SongBody, KeyPicker, TabBar, UpdateBanner
+src/screens/        Canciones, Canción, Ajustes
+src/store/          preferencias (cifrado, tamaño, tema)
+tests/              pruebas con Vitest
+public/icons/       íconos generados desde logo_vxv.png
+```

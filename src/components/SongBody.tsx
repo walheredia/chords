@@ -1,0 +1,103 @@
+import type { Line, Segment, Song } from '../lib/chordpro';
+import { degreeToChord, formatChord, type Degree, type Key, type Notation } from '../lib/transpose';
+
+interface Props {
+  song: Song;
+  songKey: Key;
+  notation: Notation;
+  showDegrees: boolean;
+}
+
+/** Muestra la canción con los acordes transportados sobre su sílaba. */
+export default function SongBody({ song, songKey, notation, showDegrees }: Props) {
+  const label = (d: Degree) => formatChord(degreeToChord(d, songKey), notation);
+
+  return (
+    <div className="song-body">
+      {song.sections.map((section, si) => (
+        <section className="song-section" key={si}>
+          {section.label && <h3 className="section-label">{section.label}</h3>}
+          {section.lines.map((line, li) => (
+            <LineView key={li} line={line} label={label} showDegrees={showDegrees} />
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+interface LineProps {
+  line: Line;
+  label: (d: Degree) => string;
+  showDegrees: boolean;
+}
+
+function ChordLabel({ degree, raw, label, showDegrees }: { degree?: Degree; raw?: string; label: (d: Degree) => string; showDegrees: boolean }) {
+  if (raw === undefined) return <span className="ch">{' '}</span>;
+  if (!degree) return <span className="ch invalid" title="Grado inválido">{raw}?</span>;
+  return (
+    <span className="ch">
+      {label(degree)}
+      {showDegrees && <span className="deg">{degree.raw}</span>}
+    </span>
+  );
+}
+
+interface Piece extends Segment {
+  /** true si este pedazo es la continuación de un segmento con acorde. */
+  continuation?: boolean;
+}
+
+/** Agrupa los pedazos en palabras, para que una palabra nunca se corte al pasar de renglón. */
+function toWords(segments: Segment[]): Piece[][] {
+  const pieces: Piece[] = [];
+  for (const seg of segments) {
+    const parts = seg.text.split(/(?<=\s)/);
+    parts.forEach((text, i) =>
+      pieces.push(i === 0 ? { ...seg, text } : { text, continuation: true }),
+    );
+  }
+  const words: Piece[][] = [];
+  let current: Piece[] = [];
+  for (const p of pieces) {
+    current.push(p);
+    if (/\s$/.test(p.text)) {
+      words.push(current);
+      current = [];
+    }
+  }
+  if (current.length) words.push(current);
+  return words;
+}
+
+function LineView({ line, label, showDegrees }: LineProps) {
+  if (line.type === 'comment') return <p className="comment">{line.text}</p>;
+
+  if (line.type === 'chords') {
+    return (
+      <div className="chord-row">
+        {line.chords.map((d, i) => (
+          <ChordLabel key={i} degree={d} raw={d.raw} label={label} showDegrees={showDegrees} />
+        ))}
+      </div>
+    );
+  }
+
+  const hasChords = line.segments.some((s) => s.chordRaw !== undefined);
+  if (!hasChords) return <p className="lyric-only">{line.segments.map((s) => s.text).join('')}</p>;
+
+  return (
+    <div className="line">
+      {toWords(line.segments).map((word, wi) => (
+        <span className="word" key={wi}>
+          {word.map((p, pi) => (
+            <span className="seg" key={pi}>
+              <ChordLabel degree={p.chord} raw={p.chordRaw} label={label} showDegrees={showDegrees} />
+              <span className="lyr">{p.text || ' '}</span>
+            </span>
+          ))}
+        </span>
+      ))}
+    </div>
+  );
+}
