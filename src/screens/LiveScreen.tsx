@@ -22,7 +22,7 @@ export default function LiveScreen() {
   const { getSong } = useCatalog();
   const directors = useDirectors();
   const history = useHistory();
-  const { notation, showDegrees, liveFontSize, liveFit, set } = usePrefs();
+  const { notation, showDegrees, liveSizes, setLiveSize, set } = usePrefs();
   const [fitSize, setFitSize] = useState<number | null>(null);
   const [viewport, setViewport] = useState(() => `${window.innerWidth}x${window.innerHeight}`);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -54,6 +54,11 @@ export default function LiveScreen() {
   const currentKey = setlist ? setlist.items[index]?.uid : undefined;
   const currentCapo = setlist ? setlist.items[index]?.capo : undefined;
 
+  // Tamaño guardado para esta canción de este repertorio (sin guardar = Ajustar).
+  const sizeKey = `${id}:${currentKey ?? ''}`;
+  const sizeSetting = liveSizes[sizeKey] ?? 'fit';
+  const liveFit = sizeSetting === 'fit';
+
   // "Ajustar": busca el tamaño de letra más grande con el que la canción entra entera.
   useLayoutEffect(() => {
     const el = bodyRef.current;
@@ -77,9 +82,9 @@ export default function LiveScreen() {
     setFitSize(size);
   }, [liveFit, currentKey, currentCapo, showDegrees, notation, viewport, index]);
 
-  const shownSize = liveFit && fitSize ? fitSize : liveFontSize;
+  const shownSize = liveFit ? (fitSize ?? 20) : (sizeSetting as number);
   const resize = (delta: number) =>
-    set({ liveFit: false, liveFontSize: Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(shownSize) + delta)) });
+    setLiveSize(sizeKey, Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(shownSize) + delta)));
 
   if (setlist === null) return <Navigate to="/repertorios" replace />;
   if (!setlist || !directors) return null;
@@ -161,7 +166,7 @@ export default function LiveScreen() {
         <button
           className={liveFit ? 'on' : ''}
           aria-pressed={liveFit}
-          onClick={() => set({ liveFit: !liveFit })}
+          onClick={() => setLiveSize(sizeKey, liveFit ? Math.round(shownSize) : 'fit')}
           title="Ajustar la letra para que la canción entre entera"
         >
           Ajustar
