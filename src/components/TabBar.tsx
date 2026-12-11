@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 export default function TabBar() {
   const { pathname } = useLocation();
   const inSongs = pathname === '/' || pathname.startsWith('/cancion');
+  const inSetlists = /^\/(repertorio|directores)/.test(pathname);
 
   return (
     <nav className="tabbar" aria-label="Secciones">
@@ -14,13 +15,13 @@ export default function TabBar() {
         </svg>
         <span>Canciones</span>
       </NavLink>
-      <span className="tab disabled" aria-disabled="true" title="Llega en la etapa 2">
+      <NavLink to="/repertorios" className={inSetlists ? 'tab active' : 'tab'}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
           <path d="M4 10h16M9 3v4M15 3v4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
         <span>Repertorios</span>
-      </span>
+      </NavLink>
       <NavLink to="/ajustes" className={({ isActive }) => (isActive ? 'tab active' : 'tab')}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path

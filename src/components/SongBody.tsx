@@ -60,6 +60,11 @@ function toWords(segments: Segment[]): Piece[][] {
   const words: Piece[][] = [];
   let current: Piece[] = [];
   for (const p of pieces) {
+    // Un acorde sin letra al final de la línea se queda pegado a la última palabra.
+    if (p.text === '' && current.length === 0 && words.length > 0) {
+      words[words.length - 1].push(p);
+      continue;
+    }
     current.push(p);
     if (/\s$/.test(p.text)) {
       words.push(current);

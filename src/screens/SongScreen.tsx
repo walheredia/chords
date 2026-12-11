@@ -1,6 +1,8 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import KeyPicker from '../components/KeyPicker';
 import SongBody from '../components/SongBody';
+import { useDirectors, useHistory } from '../lib/library';
+import { formatShortDate, lastKeysByDirector } from '../lib/setlist';
 import { getSong } from '../lib/songs';
 import { keyName, normalizeKey, transposeKey, type Key } from '../lib/transpose';
 import { FONT_MAX, FONT_MIN, usePrefs } from '../store/prefs';
@@ -10,6 +12,8 @@ export default function SongScreen() {
   const [params, setParams] = useSearchParams();
   const { notation, showDegrees, fontSize, lastKeys, set, setLastKey } = usePrefs();
   const song = getSong(id);
+  const history = useHistory();
+  const directors = useDirectors();
 
   if (!song) return <Navigate to="/" replace />;
 
@@ -61,6 +65,27 @@ export default function SongScreen() {
           </div>
         </div>
       </div>
+
+      {(() => {
+        const byDirector = lastKeysByDirector(history, song.id);
+        if (byDirector.length === 0 || !directors) return null;
+        const names = new Map(directors.map((d) => [d.id, d.name]));
+        return (
+          <div className="history-chips" aria-label="Última tonalidad por director">
+            {byDirector.map((h) => (
+              <button
+                key={h.directorId}
+                className={h.key === songKey ? 'chip on' : 'chip'}
+                onClick={() => changeKey(h.key)}
+                title={`Última vez: ${formatShortDate(h.date)}`}
+              >
+                {names.get(h.directorId) ?? 'Director'}: <strong>{keyName(h.key, notation)}</strong>
+                <small>{formatShortDate(h.date)}</small>
+              </button>
+            ))}
+          </div>
+        );
+      })()}
 
       <div style={{ fontSize }}>
         <SongBody song={song} songKey={songKey} notation={notation} showDegrees={showDegrees} />

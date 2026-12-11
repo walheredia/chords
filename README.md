@@ -45,13 +45,21 @@ Tu a[4]mor nunca me [1]falla
 
 Si una canción tiene un grado inválido, `npm test` lo indica con el número de línea y no se publica.
 
+## Repertorios
+
+Desde la app (pestaña Repertorios): fecha, director y canciones con la tonalidad de ese día. Al agregar una canción, la app propone la última tonalidad que usó ese director. En modo En vivo se pueden agregar canciones (entran después de la actual) y quitar (con Deshacer).
+
+Los repertorios y directores se guardan en el iPhone. Para respaldarlos: Ajustes → Exportar respaldo (se guarda en Archivos o iCloud Drive). En la etapa 3 se van a subir solos a este repositorio, en `data/`.
+
 ## Estructura
 
 ```
 songs/              canciones .cho
-src/lib/            transpose.ts (motor), chordpro.ts (lector), songs.ts (carga)
+src/lib/            transpose.ts (motor), chordpro.ts (lector), songs.ts (carga),
+                    setlist.ts (repertorios e historial), db.ts (IndexedDB), library.ts
+data/               directores y repertorios guardados en el repositorio
 src/components/     SongBody, KeyPicker, TabBar, UpdateBanner
-src/screens/        Canciones, Canción, Ajustes
+src/screens/        Canciones, Canción, Repertorios, Repertorio, En vivo, Directores, Ajustes
 src/store/          preferencias (cifrado, tamaño, tema)
 tests/              pruebas con Vitest
 public/icons/       íconos generados desde logo_vxv.png

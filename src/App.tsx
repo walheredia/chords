@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import TabBar from './components/TabBar';
 import UpdateBanner from './components/UpdateBanner';
+import DirectorsScreen from './screens/DirectorsScreen';
+import LiveScreen from './screens/LiveScreen';
+import SetlistScreen from './screens/SetlistScreen';
+import SetlistsScreen from './screens/SetlistsScreen';
 import SettingsScreen from './screens/SettingsScreen';
 import SongListScreen from './screens/SongListScreen';
 import SongScreen from './screens/SongScreen';
@@ -9,6 +13,7 @@ import { usePrefs } from './store/prefs';
 
 export default function App() {
   const theme = usePrefs((s) => s.theme);
+  const live = useLocation().pathname.startsWith('/vivo/');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -19,15 +24,19 @@ export default function App() {
   return (
     <div className="app">
       <UpdateBanner />
-      <main className="content">
+      <main className={live ? 'content live-content' : 'content'}>
         <Routes>
           <Route path="/" element={<SongListScreen />} />
           <Route path="/cancion/:id" element={<SongScreen />} />
+          <Route path="/repertorios" element={<SetlistsScreen />} />
+          <Route path="/repertorio/:id" element={<SetlistScreen />} />
+          <Route path="/vivo/:id/:n" element={<LiveScreen />} />
+          <Route path="/directores" element={<DirectorsScreen />} />
           <Route path="/ajustes" element={<SettingsScreen />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <TabBar />
+      {!live && <TabBar />}
     </div>
   );
 }
