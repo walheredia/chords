@@ -35,7 +35,27 @@ export class GitHubError extends Error {
 async function api(path: string, init: RequestInit = {}): Promise<Response> {
   const token = getToken();
   if (!token) throw new GitHubError('Falta el token de GitHub (Ajustes).', 0);
-  const res = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}${path}`, {
+  let res: Response;
+  try {
+    res = await fetchApi(path, init, token);
+  } catch {
+    throw new GitHubError(
+      'No se pudo conectar con GitHub. Revisá internet; en dispositivos viejos puede ser que no reconozcan el certificado de seguridad.',
+      -1,
+    );
+  }
+  if (res.ok || res.status === 404) return res;
+  const messages: Record<number, string> = {
+    401: 'El token no es válido o venció.',
+    403: 'El token no tiene permiso para escribir en el repositorio.',
+    409: 'El archivo cambió en GitHub mientras se guardaba.',
+    422: 'GitHub rechazó el cambio.',
+  };
+  throw new GitHubError(messages[res.status] ?? `Error de GitHub (${res.status}).`, res.status);
+}
+
+function fetchApi(path: string, init: RequestInit, token: string): Promise<Response> {
+  return fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}${path}`, {
     ...init,
     cache: 'no-store',
     headers: {
@@ -45,14 +65,6 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
       ...(init.body ? { 'Content-Type': 'application/json' } : {}),
     },
   });
-  if (res.ok || res.status === 404) return res;
-  const messages: Record<number, string> = {
-    401: 'El token no es válido o venció.',
-    403: 'El token no tiene permiso para escribir en el repositorio.',
-    409: 'El archivo cambió en GitHub mientras se guardaba.',
-    422: 'GitHub rechazó el cambio.',
-  };
-  throw new GitHubError(messages[res.status] ?? `Error de GitHub (${res.status}).`, res.status);
 }
 
 const encodePath = (p: string) => p.split('/').map(encodeURIComponent).join('/');
@@ -67,6 +79,21 @@ export async function getFile(path: string): Promise<RemoteFile | null> {
   if (res.status === 404) return null;
   const data = (await res.json()) as { sha: string; content: string };
   return { sha: data.sha, text: decodeBase64(data.content) };
+}
+
+export interface RemoteEntry {
+  name: string;
+  path: string;
+  sha: string;
+  type: string;
+}
+
+/** Lista una carpeta del repositorio (vacía si no existe). */
+export async function listDir(path: string): Promise<RemoteEntry[]> {
+  const res = await api(`/contents/${encodePath(path)}?ref=${REPO.branch}`);
+  if (res.status === 404) return [];
+  const data = (await res.json()) as RemoteEntry[] | RemoteEntry;
+  return Array.isArray(data) ? data : [];
 }
 
 export async function putFile(path: string, text: string, message: string, sha?: string): Promise<void> {

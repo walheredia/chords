@@ -6,10 +6,11 @@
  */
 import { create } from 'zustand';
 import { db, type OutboxEntry, type OutboxKind } from './db';
-import { GitHubError, deleteFile, getFile, getToken, putFile } from './github';
+import { GitHubError, deleteFile, getFile, getToken, listDir, putFile } from './github';
 import { formatLongDate, now, type Director, type Setlist } from './setlist';
 import {
   DIRECTORS_PATH,
+  decidePull,
   decideSetlist,
   decideSong,
   mergeDirectors,
@@ -62,6 +63,7 @@ export function runSync(): Promise<void> {
     try {
       const entries = await db.outbox.where('status').equals('pending').sortBy('queuedAt');
       for (const entry of entries) await processEntry(entry);
+      await pullRemote();
       useSyncState.setState({ lastSync: now(), lastError: undefined });
     } catch (e) {
       useSyncState.setState({ lastError: e instanceof Error ? e.message : String(e) });
@@ -143,6 +145,66 @@ async function syncSong(entry: OutboxEntry) {
   // Ahora el repositorio tiene esta versión: es la nueva base.
   await db.songEdits.update(edit.id, { baseSource: edit.source });
   await done(entry);
+}
+
+// ---------- Traer lo que guardaron otros dispositivos ----------
+
+const SHAS_KEY = 'vxv-remote-shas';
+
+const loadShas = (): Record<string, string> => {
+  try {
+    return JSON.parse(localStorage.getItem(SHAS_KEY) ?? '{}');
+  } catch {
+    return {};
+  }
+};
+
+const saveShas = (shas: Record<string, string>) => {
+  try {
+    localStorage.setItem(SHAS_KEY, JSON.stringify(shas));
+  } catch {
+    // sin almacenamiento disponible
+  }
+};
+
+/**
+ * Trae de GitHub los repertorios y directores guardados desde otros dispositivos
+ * (sin esperar a que se vuelva a publicar la app).
+ */
+async function pullRemote() {
+  const known = loadShas();
+  const next: Record<string, string> = {};
+  const pendingPaths = new Set((await db.outbox.toArray()).map((o) => o.path));
+
+  const files = (await listDir('data/setlists')).filter((f) => f.type === 'file' && f.name.endsWith('.json'));
+  for (const f of files) {
+    next[f.path] = f.sha;
+    if (known[f.path] === f.sha) continue;
+    const file = await getFile(f.path);
+    if (!file) continue;
+    const remote = JSON.parse(file.text) as Setlist;
+    const local = await db.setlists.get(remote.id);
+    if (decidePull(local, remote, pendingPaths.has(f.path)) === 'take') await db.setlists.put(remote);
+  }
+
+  // Repertorios que otro dispositivo eliminó: estaban en GitHub y ya no.
+  const remoteNow = new Set(files.map((f) => f.path));
+  for (const path of Object.keys(known)) {
+    if (!path.startsWith('data/setlists/') || remoteNow.has(path) || pendingPaths.has(path)) continue;
+    const id = path.slice('data/setlists/'.length, -'.json'.length);
+    const local = await db.setlists.get(id);
+    if (local && !local.deleted) await db.setlists.put({ ...local, deleted: true, updatedAt: now() });
+  }
+
+  const dirFile = await getFile(DIRECTORS_PATH);
+  if (dirFile && known[DIRECTORS_PATH] !== dirFile.sha && !pendingPaths.has(DIRECTORS_PATH)) {
+    const remote = JSON.parse(dirFile.text) as Director[];
+    const local = await db.directors.toArray();
+    await db.directors.bulkPut(mergeDirectors(remote, local));
+  }
+  if (dirFile) next[DIRECTORS_PATH] = dirFile.sha;
+
+  saveShas(next);
 }
 
 /** Resuelve un conflicto de canción: quedarse con la versión del celular o con la de GitHub. */

@@ -65,3 +65,15 @@ describe('slugify', () => {
     expect(slugify('¡Él es Señor!')).toBe('el-es-senor');
   });
 });
+
+import { decidePull } from '../src/lib/syncLogic';
+
+describe('traer repertorios de otros dispositivos', () => {
+  it('toma uno que no existe en este dispositivo', () => expect(decidePull(undefined, s(), false)).toBe('take'));
+  it('toma el de GitHub si es más nuevo', () =>
+    expect(decidePull(s(), s({ updatedAt: '2026-12-12T00:00:00Z' }), false)).toBe('take'));
+  it('se queda con el local si es más nuevo', () =>
+    expect(decidePull(s({ updatedAt: '2026-12-12T00:00:00Z' }), s(), false)).toBe('keep'));
+  it('no pisa cambios locales sin subir', () =>
+    expect(decidePull(s(), s({ updatedAt: '2026-12-12T00:00:00Z' }), true)).toBe('keep'));
+});

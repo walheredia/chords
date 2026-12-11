@@ -41,6 +41,18 @@ export function decideSetlist(local: Setlist, remote: Setlist | null): SetlistAc
   return 'push';
 }
 
+export type PullAction = 'take' | 'keep';
+
+/**
+ * Al traer de GitHub un repertorio hecho en otro dispositivo:
+ * se toma si no hay copia local, o si la de GitHub es más nueva y no hay cambios locales sin subir.
+ */
+export function decidePull(local: Setlist | undefined, remote: Setlist, hasPendingLocal: boolean): PullAction {
+  if (hasPendingLocal) return 'keep';
+  if (!local) return 'take';
+  return remote.updatedAt > local.updatedAt ? 'take' : 'keep';
+}
+
 export type SongAction = 'push' | 'conflict' | 'skip';
 
 /**

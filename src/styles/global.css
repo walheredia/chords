@@ -271,10 +271,12 @@ a {
   line-height: 1.25;
 }
 
-@media (orientation: landscape) and (min-width: 700px) {
+/* Tablet (vertical u horizontal) y pantallas anchas: la canción en dos columnas */
+@media (min-width: 600px) {
   .song-body {
     column-count: 2;
     column-gap: 40px;
+    column-rule: 1px solid var(--border);
   }
 }
 
