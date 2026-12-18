@@ -1,8 +1,14 @@
 {
   "id": "2026-12-20-70y1r22zdc",
   "date": "2026-12-19",
-  "items": [],
-  "updatedAt": "2026-12-18T19:08:57.389Z",
+  "items": [
+    {
+      "songId": "bienvenido-rey",
+      "key": "C",
+      "uid": "4i31m73kwk"
+    }
+  ],
+  "updatedAt": "2026-12-18T19:09:14.286Z",
   "directorId": "gmq72r37lu",
   "title": "Cuarto de Oración"
 }
