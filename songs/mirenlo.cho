@@ -9,39 +9,39 @@
 {end_of_part}
 
 {start_of_verse: Verso}
-[1]@Miren [3m]@rey
-[4]@$
-[5]@puro
+[1]Miren ese es nuestro [3m]rey
+El es manso y humilde[4]
+De corazón [5]puro
 {end_of_verse}
 
 {start_of_verse: Verso 2}
-[1]@Miren [3m]@rey
-[4]@nombre
-[5]@puro
+[1]Miren ese es nuestro [3m]rey
+Fiel y verdadero es su [4]nombre
+De corazón [5]puro
 {end_of_verse}
 
 {start_of_part: Pre coro}
-[4]@ninguno
-[1/3]@ninguno [5]@$
+Y como el no hay [4]ningúno
+Cómo el no hay [1/3]ninguno[5]
 {end_of_part}
 
 {start_of_chorus: Coro}
-[1]@ [3m]@hermoso
-[4]@glorioso
-[5]@sa*
+[1]Mírenlo miren no hay nadie más [3m]hermoso
+No hay nadie más [4]glorioso
+No hay nadie más [5]saaaannnto
 {end_of_chorus}
 
 {start_of_chorus: Coro 2}
-[1]@santo
-[3m]@santo
-[4]@santo
-[5]@naciones
+Tu eres [1]santo, santo santo santo
+Tu eres [3m]santo, santo santo santo
+Tu eres [4]santo, santo santo santo
+Todas las [5]naciones te veran
 {end_of_chorus}
 
 {start_of_part: Final}
-[1]@todo
-~
-[3m]@ [4]@$
-~
-[5]@habra
+Y [1]todo ojo le vera
+Toda lengua cantará
+[3m]No hay otro como El[4]
+No hay otro como nuesssstro Rey
+Y jamás lo [5]habra
 {end_of_part}
