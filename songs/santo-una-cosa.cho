@@ -1,0 +1,49 @@
+{title: Santo - Una Cosa}
+{artist: TTL}
+{time: 4/4}
+{keys: A C}
+
+# Plantilla de grados. Para completar: Editar → Pegar letra (cada sección una sola vez).
+
+{start_of_verse: Verso}
+[1]@
+[4]@
+[1/3]@ [4maj7]@llegar
+{end_of_verse}
+
+{start_of_verse: Verso 2}
+[1]@
+[4]@
+[1/3]@
+[4maj7]@quemar
+{end_of_verse}
+
+{start_of_part: Pre coro}
+[1/3]@versos
+[4]@
+[1/3]@veces [4]@quiero
+~
+[6m]@reino [5]@gloria
+[4maj7]@Por
+[6m]@dominio [5]@poder
+[4]@Amén
+{end_of_part}
+
+{start_of_part: Instrumental}
+{comment: Instrumental sobre el coro}
+{end_of_part}
+
+{start_of_chorus: Coro}
+[1]@Santo
+[4maj7]@Santo
+[1/3]@Tú
+[2m]@tú
+[1/3]@Tú
+[4maj7]@Jesús
+{end_of_chorus}
+
+{start_of_chorus: Coro 2}
+[2m]@una [1/3]@cosa
+[6m]@quedar
+[5]@días
+{end_of_chorus}

@@ -7,7 +7,7 @@ import { usePrefs } from '../store/prefs';
 export default function SongListScreen() {
   const [query, setQuery] = useState('');
   const notation = usePrefs((s) => s.notation);
-  const { search, edited } = useCatalog();
+  const { search } = useCatalog();
   const results = search(query);
 
   return (
@@ -37,7 +37,6 @@ export default function SongListScreen() {
             <Link to={`/cancion/${song.id}`}>
               <span className="song-title">
                 {song.title}
-                {edited.has(song.id) && <span className="badge">editada en el iPhone</span>}
               </span>
               <span className="song-meta">
                 {[song.original, song.artist].filter(Boolean).join(' · ')}

@@ -5,12 +5,15 @@
  *   [1]@Cristo [1/3]@manso      → "[1]Cristo, [1/3]manso y humilde"
  *   [6m]@Hosanna:2              → el grado va delante de la 2.ª aparición de "Hosanna"
  *   [4]@                        → sin palabra: va al principio del renglón
+ *   [5]@$                       → al final del renglón (acordes después de la letra)
+ *   [5]@sa*                     → delante de la primera palabra que empieza con "sa"
+ *   [1]@Jesús+3                 → 3 letras adentro de la palabra (Jes[1]ús)
  *   ~                           → renglón de letra sin acordes
  * Los renglones de letra se reparten en orden, uno por renglón de la plantilla.
  */
 
 const TEMPLATE_LINE = /^\s*(\[[^\]]+\](@[^\s[\]]*)?\s*)+$/;
-const ITEM = /\[([^\]]+)\](?:@([^\s[\]:]*)(?::(\d+))?)?/g;
+const ITEM = /\[([^\]]+)\](?:@([^\s[\]:+]*)(?::(\d+))?(?:\+(\d+))?)?/g;
 
 /** ¿Es un renglón de plantilla (grados con o sin @palabra, o "~")? */
 export function isTemplateLine(line: string): boolean {
@@ -42,15 +45,17 @@ const fold = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
-/** Posición donde empieza la n-ésima aparición de una palabra (sin importar acentos ni mayúsculas). */
-function findWord(line: string, word: string, nth: number): number {
-  const target = fold(word);
+/** Posición y largo de la n-ésima aparición de una palabra (sin importar acentos ni mayúsculas). */
+function findWord(line: string, word: string, nth: number): { at: number; len: number } | null {
+  const prefix = word.endsWith('*');
+  const target = fold(prefix ? word.slice(0, -1) : word);
   const re = /[A-Za-zÀ-ÖØ-öø-ÿ0-9']+/g;
   let count = 0;
   for (const m of line.matchAll(re)) {
-    if (fold(m[0]) === target && ++count === nth) return m.index!;
+    const w = fold(m[0]);
+    if ((prefix ? w.startsWith(target) : w === target) && ++count === nth) return { at: m.index!, len: m[0].length };
   }
-  return -1;
+  return null;
 }
 
 export interface PasteResult {
@@ -86,8 +91,13 @@ export function applyLyrics(source: string, lyricsText: string): PasteResult {
     const inserts: { at: number; chord: string }[] = [];
     let lastAt = 0;
     for (const m of template.matchAll(ITEM)) {
-      const [, chord, word, nth] = m;
-      let at = word ? findWord(lyric, word, Number(nth) || 1) : -1;
+      const [, chord, word, nth, offset] = m;
+      let at = -1;
+      if (word === '$') at = lyric.length;
+      else if (word) {
+        const found = findWord(lyric, word, Number(nth) || 1);
+        if (found) at = found.at + Math.min(Number(offset) || 0, found.len);
+      }
       if (word && at < 0) {
         warnings.push(`Renglón "${lyric}": no encontré "${word}"; dejé [${chord}] en su lugar aproximado.`);
       }

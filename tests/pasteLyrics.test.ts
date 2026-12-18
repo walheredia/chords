@@ -69,3 +69,30 @@ Hola al rey`;
     expect(applyLyrics(template, `${lyrics}\nextra`).warnings.join(' ')).toContain('sobraron 1');
   });
 });
+
+describe('acordes al final del renglón', () => {
+  it('@$ los pone después de la letra, en orden', () => {
+    const r = applyLyrics('{title: x}\n{start_of_verse}\n[1]@Tú [2m7]@$ [1/3]@$ [4maj7]@$\n{end_of_verse}', 'El centro eres sólo Tú,');
+    expect(r.source.split('\n')[2]).toBe('El centro eres sólo [1]Tú,[2m7][1/3][4maj7]');
+    expect(r.warnings).toEqual([]);
+  });
+});
+
+describe('palabra por su comienzo', () => {
+  it('@sa* encuentra "santo" o "saaaannnto"', () => {
+    const tpl = '{title: x}\n{start_of_verse}\n[5]@sa*\n{end_of_verse}';
+    expect(applyLyrics(tpl, 'No hay nadie más santo').source.split('\n')[2]).toBe('No hay nadie más [5]santo');
+    expect(applyLyrics(tpl, 'No hay nadie más saaaannnto').source.split('\n')[2]).toBe('No hay nadie más [5]saaaannnto');
+  });
+});
+
+describe('grado adentro de una palabra', () => {
+  it('@Je*+2 y @Je*:2+1', () => {
+    const tpl = '{title: x}\n{start_of_verse}\n[6m]@Je* [5/3]@Je*+2 [2m]@Je*:2 [1]@Je*:2+1\n{end_of_verse}';
+    expect(applyLyrics(tpl, 'Jesús. Jesús.').source.split('\n')[2]).toBe('[6m]Je[5/3]sús. [2m]J[1]esús.');
+  });
+  it('el desplazamiento no se pasa del final de la palabra', () => {
+    const tpl = '{title: x}\n{start_of_verse}\n[1]@Él+9\n{end_of_verse}';
+    expect(applyLyrics(tpl, 'A Él sea').source.split('\n')[2]).toBe('A Él[1] sea');
+  });
+});

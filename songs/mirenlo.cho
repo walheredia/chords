@@ -1,0 +1,47 @@
+{title: Mírenlo}
+{time: 4/4}
+
+# Plantilla de grados. Para completar: Editar → Pegar letra (cada sección una sola vez).
+# En la hoja original el 3 figura sin "m"; acá va como 3m (menor).
+
+{start_of_part: Intro}
+[1] [3m] [4] [5]
+{end_of_part}
+
+{start_of_verse: Verso}
+[1]@Miren [3m]@rey
+[4]@$
+[5]@puro
+{end_of_verse}
+
+{start_of_verse: Verso 2}
+[1]@Miren [3m]@rey
+[4]@nombre
+[5]@puro
+{end_of_verse}
+
+{start_of_part: Pre coro}
+[4]@ninguno
+[1/3]@ninguno [5]@$
+{end_of_part}
+
+{start_of_chorus: Coro}
+[1]@ [3m]@hermoso
+[4]@glorioso
+[5]@sa*
+{end_of_chorus}
+
+{start_of_chorus: Coro 2}
+[1]@santo
+[3m]@santo
+[4]@santo
+[5]@naciones
+{end_of_chorus}
+
+{start_of_part: Final}
+[1]@todo
+~
+[3m]@ [4]@$
+~
+[5]@habra
+{end_of_part}

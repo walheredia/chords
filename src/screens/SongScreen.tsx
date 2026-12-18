@@ -12,7 +12,7 @@ export default function SongScreen() {
   const { id = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const { notation, showDegrees, fontSize, lastKeys, set, setLastKey } = usePrefs();
-  const { getSong, edited, ready } = useCatalog();
+  const { getSong, ready } = useCatalog();
   const song = getSong(id);
   const history = useHistory();
   const directors = useDirectors();
@@ -53,7 +53,6 @@ export default function SongScreen() {
         </div>
         <h1>
           {song.title}
-          {edited.has(song.id) && <span className="badge">editada en el iPhone</span>}
         </h1>
         <p className="song-meta">
           {[song.original, song.artist, song.tempo && `♩= ${song.tempo}`, song.time].filter(Boolean).join(' · ')}

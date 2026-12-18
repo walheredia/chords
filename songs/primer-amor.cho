@@ -1,0 +1,57 @@
+{title: Primer amor}
+{artist: Upperroom - TTL}
+{tempo: 70}
+{time: 4/4}
+{keys: A C}
+
+# Plantilla de grados. Para completar: Editar → Pegar letra (cada sección una sola vez).
+
+{start_of_part: Intro}
+[1] / / / | / / / / | [6m] / / / | / / / / |
+[5] / / / | [4] / / / | [1] / / / | [1] / / / |
+{end_of_part}
+
+{start_of_verse: Verso}
+[1]@a
+[6m]@ojos
+[5]@encendido
+[4]@apagar [1]@jamás
+{end_of_verse}
+
+{start_of_verse: Verso 2}
+[1]@mi
+[6m]@Escucho
+[5]@pronto
+[4]@cumplirá [1]@$
+{end_of_verse}
+
+{start_of_part: Pre coro}
+[5]@corazón [6m]@arde [4]@Ti
+[5]@anhela [6m]@más [4]@Ti
+[5]@corazón [6m]@arde [4]@Ti
+[5]@anhela [6m]@más [4]@Ti
+{end_of_part}
+
+{start_of_chorus: Coro}
+[1]@primer
+[6m]@brazos
+[5]@lugar
+[4]@brazos [1]@Papá
+{end_of_chorus}
+
+{start_of_part: Interludio}
+[6m] / / / | / / / / | [1/5] / / / | / / / / |
+{comment: x2}
+{end_of_part}
+
+{start_of_bridge: Puente}
+[6m]@ [1/5]@esta
+~
+[6m]@ [1/5]@$
+~
+[6m]@ [5/3]@Padre
+[1]@ [5/3]@Padre
+[6m]@ [5/3]@Padre
+[1] / / / | / / / / |
+{comment: Al coro}
+{end_of_bridge}

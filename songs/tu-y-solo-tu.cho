@@ -1,0 +1,40 @@
+{title: Tú y sólo tú}
+{time: 4/4}
+
+# Plantilla de grados. Para completar: Editar → Pegar letra (cada sección una sola vez).
+# En la hoja original el 6 figura sin "m"; acá va como 6m (relativo menor).
+
+{start_of_part: Intro}
+[6m] [4] [1]
+{end_of_part}
+
+{start_of_verse: Verso}
+[1]@hoy [4]@agradecerte [1]@Dios
+[1]@adoraré [4]@corazón [1]@$
+[4]@presencia
+[1]@Dios
+{end_of_verse}
+
+{start_of_chorus: Coro}
+[6m]@Bueno [4]@Dios [1]@gracias
+[6m]@tu [4]@misericordia [1]@gracias
+[6m]@espíritu [4]@verdad [1]@gracias
+[6m]@gracias [4]@$ [1]@$
+{end_of_chorus}
+
+{start_of_verse: Verso 2}
+[1]@sol [4]@fidelidad [1]@$
+[1]@amor [4]@como [1]@mar
+[4]@presencia
+[1]@Dios
+{end_of_verse}
+
+{start_of_part: Coro}
+{comment: Repetir el coro}
+{end_of_part}
+
+{start_of_part: Final}
+[4]@tú:2
+[5]@interior
+[1]@gracias
+{end_of_part}
