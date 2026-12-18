@@ -11,9 +11,19 @@
       "songId": "jesus-en-el-centro",
       "key": "A",
       "uid": "5wa3f13w2a"
+    },
+    {
+      "songId": "primer-amor",
+      "key": "E",
+      "uid": "g1o06t479r"
+    },
+    {
+      "songId": "toma-tu-lugar",
+      "key": "C",
+      "uid": "n3365g4hpj"
     }
   ],
-  "updatedAt": "2026-12-18T19:09:27.375Z",
+  "updatedAt": "2026-12-18T19:09:50.887Z",
   "directorId": "gmq72r37lu",
   "title": "Cuarto de Oración"
 }
