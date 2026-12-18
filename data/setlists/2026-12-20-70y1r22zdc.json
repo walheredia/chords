@@ -31,9 +31,19 @@
       "songId": "santo-una-cosa",
       "key": "A",
       "uid": "cxgxhe4x1v"
+    },
+    {
+      "songId": "padre-nuestro",
+      "key": "A",
+      "uid": "fq97jm54kl"
+    },
+    {
+      "songId": "mirenlo",
+      "key": "C",
+      "uid": "m8zn4u5898"
     }
   ],
-  "updatedAt": "2026-12-18T19:10:10.771Z",
+  "updatedAt": "2026-12-18T19:10:25.292Z",
   "directorId": "gmq72r37lu",
   "title": "Cuarto de Oración"
 }
