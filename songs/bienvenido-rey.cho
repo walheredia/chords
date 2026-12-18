@@ -4,36 +4,35 @@
 {keys: A C}
 
 # Plantilla de grados. Original en A (LA); voces femeninas en C.
-# Para completar: Editar → Pegar letra (cada sección una sola vez).
 
 {start_of_verse: Verso}
-[1]Te amamos
-[4]Ardiendo está el corazón
-[6m]Te esperamos
-[4]Este es nuestro clamor
+T[1]e amamos
+Ardie[4]ndo está el corazón
+T[6m]e esperamos
+E[4]ste es nuestro clamor
 {end_of_verse}
 
 {start_of_chorus: Coro}
-[1]Te amamos
-[6m]Ardiendo está el corazón
-[5]Te esperamos
-[4]Este es nuestro clamor
-{end_of_chorus}
+Bi[1]envenido Rey
+Bi[6m]envenido a casa
+Hay u[5]na morada preparada
+Una c[4]asa destinada para ti
+{end_of_bridge}
 
-{start_of_bridge: Puente}
-[1][6m]Bienvenido Rey
-[5][2m]Bienvenido a casa
+{start_of_bridge: Puente 1}
+Hosa[1]nna, Hosa[6m]nna
+Hosa[5]nna al R[2m]ey
 {end_of_bridge}
 
 {start_of_bridge: Puente 2}
-[1]Hay una morada preparada
-Una casa destinada para ti
-Hosa[2m]nna, Hosa[5/3]nna
-Hosa[6m]nna al Rey
+Que t[1]oda la tierra cante
+Que se una el cielo también
+Hay fi[2m]esta en la gran ci[5/3]udad
+Está entra[6m]ndo mi Amado a reinar
 {end_of_bridge}
 
 {start_of_bridge: Puente 3}
-[1]Que toda la tierra cante
-[6m]Que se una el cielo también
-[5][2m]Hay fiesta en la gran ciudad
+Mi[1] corazón te canta
+Mi[6m] corazón te llama
+Am[5]ado, ven a reina[2m]r
 {end_of_bridge}
