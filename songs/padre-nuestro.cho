@@ -1,0 +1,34 @@
+{title: Padre Nuestro}
+{artist: Bethel}
+{tempo: 70}
+{time: 4/4}
+{keys: A B}
+
+# Plantilla de grados. Para completar: Editar → Pegar letra (cada sección una sola vez).
+
+{start_of_part: Intro}
+[1] / / / | [1] / / / | [6m] / / / | [4] / / / |
+{comment: x2}
+{end_of_part}
+
+{start_of_verse: Verso}
+[1]@nuestro+3
+[4]@nombre+2 [5]@es
+[1]@reino+3
+[4]@voluntad+2 [5]@también+3
+{end_of_verse}
+
+{start_of_chorus: Coro}
+[4]@aquí+3 [2m]@en [6m]@cielo+2
+[5]@cielo+3
+{end_of_chorus}
+
+{start_of_part: Instrumental}
+[4] / / / | [4] / / / | [6m] / / / | [5] / / / |
+{comment: Sobre "El cielo aquí…" 4 veces}
+{end_of_part}
+
+{start_of_bridge: Puente}
+[4]@ [5]@poder+3
+[6m]@ [5]@siempre+4
+{end_of_bridge}
