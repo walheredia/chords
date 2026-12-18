@@ -142,6 +142,11 @@ export function parseChordPro(source: string, id: string): ParseResult {
       return;
     }
 
+    // Plantilla sin completar (ver pasteLyrics.ts): "~" es un renglón de letra sin acordes.
+    if (line.trim() === '~') {
+      ensureSection().lines.push({ type: 'comment', text: '(renglón de letra)' });
+      return;
+    }
     ensureSection().lines.push(parseLyricLine(line, lineNo, issues));
   });
 
@@ -176,6 +181,10 @@ function parseLyricLine(line: string, lineNo: number, issues: ParseIssue[]): Lin
 
   const hasChords = segments.some((s) => s.chordRaw !== undefined);
   const hasLyrics = segments.some((s) => s.text.trim() !== '');
+  // Plantilla sin completar: [1]@palabra [4]@otra → se muestran solo los acordes.
+  if (hasChords && segments.every((s) => /^\s*(@\S*)?\s*$/.test(s.text)) && segments.some((s) => s.text.includes('@'))) {
+    return { type: 'chords', chords: segments.map((s) => s.chord).filter((c): c is Degree => !!c) };
+  }
   // Solo acordes con barras y tiempos ("/", "|", "%"): es una línea de compases.
   if (hasChords && hasLyrics && segments.every((s) => /^[\s/|%.]*$/.test(s.text))) {
     return { type: 'bars', segments };

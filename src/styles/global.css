@@ -1573,3 +1573,47 @@ a {
 .sync-status > * + * {
   margin-top: 6px;
 }
+
+/* ---------- Pegar letra ---------- */
+.paste-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.paste-callout p {
+  margin: 0 12px 0 0;
+  font-size: 14px;
+}
+
+.paste-report {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 14px;
+}
+
+.paste-report.warn {
+  background: var(--surface);
+  border: 1px solid var(--danger);
+}
+
+.paste-report p {
+  margin: 0;
+}
+
+.paste-report ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--danger);
+}
+
+.paste-input {
+  min-height: 40vh;
+}

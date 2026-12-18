@@ -6,6 +6,7 @@ import { db } from '../lib/db';
 import { now } from '../lib/setlist';
 import { getBundledSong, useCatalog, type Catalog } from '../lib/songs';
 import { queueSong } from '../lib/sync';
+import { applyLyrics, hasTemplate, templateSlots, type PasteResult } from '../lib/pasteLyrics';
 import { slugify } from '../lib/syncLogic';
 import { usePrefs } from '../store/prefs';
 
@@ -42,6 +43,9 @@ function Editor({ id, catalog }: { id?: string; catalog: Catalog }) {
   const notation = usePrefs((s) => s.notation);
   const [source, setSource] = useState(existing?.source ?? TEMPLATE);
   const [preview, setPreview] = useState(false);
+  const [pasteOpen, setPasteOpen] = useState(false);
+  const [pasteText, setPasteText] = useState('');
+  const [pasteReport, setPasteReport] = useState<PasteResult | null>(null);
   const [saving, setSaving] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
 
@@ -99,6 +103,32 @@ function Editor({ id, catalog }: { id?: string; catalog: Catalog }) {
         <h1>{isNew ? 'Nueva canción' : 'Editar'}</h1>
       </header>
 
+      {hasTemplate(source) && (
+        <div className="paste-callout">
+          <p>
+            Esta canción tiene {templateSlots(source).length} renglones de grados esperando la letra.
+          </p>
+          <button className="primary-button small" onClick={() => setPasteOpen(true)}>
+            Pegar letra
+          </button>
+        </div>
+      )}
+
+      {pasteReport && (
+        <div className={pasteReport.warnings.length ? 'paste-report warn' : 'paste-report'}>
+          <p>
+            Completé {pasteReport.filled} de {pasteReport.slots} renglones. Revisá la vista previa y tocá Guardar.
+          </p>
+          {pasteReport.warnings.length > 0 && (
+            <ul>
+              {pasteReport.warnings.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       <div className="segmented">
         <button className={!preview ? 'on' : ''} onClick={() => setPreview(false)}>
           Texto
@@ -131,6 +161,43 @@ function Editor({ id, catalog }: { id?: string; catalog: Catalog }) {
         <div className="editor-preview">
           <h2>{song.title}</h2>
           <SongBody song={song} songKey={song.keys[0] ?? 'C'} notation={notation} showDegrees />
+        </div>
+      )}
+
+      {pasteOpen && (
+        <div className="sheet-backdrop" onClick={() => setPasteOpen(false)}>
+          <div className="sheet" role="dialog" aria-label="Pegar letra" onClick={(e) => e.stopPropagation()}>
+            <div className="sheet-header">
+              <h2>Pegar letra</h2>
+              <button className="link-button" onClick={() => setPasteOpen(false)}>
+                Cancelar
+              </button>
+            </div>
+            <p className="muted">
+              Pegá la letra completa, un renglón por línea y cada sección una sola vez (las repeticiones se manejan en
+              vivo). Los renglones vacíos se ignoran.
+            </p>
+            <textarea
+              className="source-input paste-input"
+              autoFocus
+              value={pasteText}
+              onChange={(e) => setPasteText(e.target.value)}
+              placeholder="Pegá acá la letra…"
+            />
+            <button
+              className="primary-button"
+              disabled={!pasteText.trim()}
+              onClick={() => {
+                const result = applyLyrics(source, pasteText);
+                setSource(result.source);
+                setPasteReport(result);
+                setPasteOpen(false);
+                setPreview(true);
+              }}
+            >
+              Aplicar
+            </button>
+          </div>
         </div>
       )}
 

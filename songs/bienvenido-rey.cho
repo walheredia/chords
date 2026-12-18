@@ -1,0 +1,39 @@
+{title: Bienvenido Rey}
+{artist: Conexión Música}
+{time: 4/4}
+{keys: A C}
+
+# Plantilla de grados. Original en A (LA); voces femeninas en C.
+# Para completar: Editar → Pegar letra (cada sección una sola vez).
+
+{start_of_verse: Verso}
+[1]@Te
+[4]@Ardiendo
+[6m]@Te
+[4]@Este
+{end_of_verse}
+
+{start_of_chorus: Coro}
+[1]@Bienvenido
+[6m]@Bienvenido
+[5]@una
+[4]@casa
+{end_of_chorus}
+
+{start_of_bridge: Puente}
+[1]@Hosanna [6m]@Hosanna:2
+[5]@Hosanna [2m]@Rey
+{end_of_bridge}
+
+{start_of_bridge: Puente 2}
+[1]@toda
+~
+[2m]@fiesta [5/3]@ciudad
+[6m]@entrando
+{end_of_bridge}
+
+{start_of_bridge: Puente 3}
+[1]@Mi
+[6m]@Mi
+[5]@Amado [2m]@reinar
+{end_of_bridge}

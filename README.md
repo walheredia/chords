@@ -45,6 +45,19 @@ Tu a[4]mor nunca me [1]falla
 
 Si una canción tiene un grado inválido, `npm test` lo indica con el número de línea y no se publica.
 
+## Plantillas y "Pegar letra"
+
+Una canción puede cargarse como plantilla de grados, sin letra: cada renglón lleva los grados y la palabra donde cae cada uno.
+
+```
+[1]@Cristo [1/3]@manso     → [1]Cristo, [1/3]manso y humilde
+[6m]@Hosanna:2             → delante de la 2.ª aparición de "Hosanna"
+[4]@                       → al principio del renglón
+~                          → renglón de letra sin acordes
+```
+
+En el iPhone: Editar → **Pegar letra**, pegar la letra completa (cada sección una sola vez) → revisar la vista previa → Guardar.
+
 ## Repertorios
 
 Desde la app (pestaña Repertorios): fecha, director y canciones con la tonalidad de ese día. Al agregar una canción, la app propone la última tonalidad que usó ese director. En modo En vivo se pueden agregar canciones (entran después de la actual) y quitar (con Deshacer).
