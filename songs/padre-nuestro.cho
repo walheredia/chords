@@ -12,15 +12,15 @@
 {end_of_part}
 
 {start_of_verse: Verso}
-[1]@nuestro+3
-[4]@nombre+2 [5]@es
-[1]@reino+3
-[4]@voluntad+2 [5]@también+3
+Padre nue[1]stro del cielo
+tu no[4]mbre santo [5]es
+que tu rei[1]no venga pronto
+y tu vo[4]luntad tam[5]bién
 {end_of_verse}
 
 {start_of_chorus: Coro}
-[4]@aquí+3 [2m]@en [6m]@cielo+2
-[5]@cielo+3
+Aqu[4]í como [2m]en el ci[6m]elo
+Que el cie[5]lo venga
 {end_of_chorus}
 
 {start_of_part: Instrumental}
@@ -29,6 +29,6 @@
 {end_of_part}
 
 {start_of_bridge: Puente}
-[4]@ [5]@poder+3
-[6m]@ [5]@siempre+4
+[4]Tuyo es el reino, Tuyo el pod[5]er
+[6m]Tuya es la gloria por siem[5]pre amén
 {end_of_bridge}
