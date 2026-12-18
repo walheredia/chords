@@ -6,7 +6,7 @@ import SongPicker from '../components/SongPicker';
 import { saveSetlist, useDirectors, useHistory, useSetlist } from '../lib/library';
 import { addItem, insertItemAt, removeItem, suggestKey, updateItem, type SetlistItem } from '../lib/setlist';
 import { useCatalog } from '../lib/songs';
-import { capoShape, keyName } from '../lib/transpose';
+import { KEYS, capoShape, keyName, transposeKey, type Key } from '../lib/transpose';
 import { useWakeLock } from '../lib/useWakeLock';
 import { FONT_MAX, FONT_MIN, usePrefs } from '../store/prefs';
 
@@ -106,6 +106,11 @@ export default function LiveScreen() {
     toastTimer.current = window.setTimeout(() => setToast(null), 5000);
   };
 
+  /** Cambia la tonalidad de esta canción en el repertorio (queda guardada y en el historial). */
+  const changeKey = (key: Key) => {
+    if (key !== item.key) void saveSetlist(updateItem(setlist, index, { key }));
+  };
+
   const removeCurrent = async () => {
     const removed: SetlistItem = item;
     const at = index;
@@ -156,10 +161,33 @@ export default function LiveScreen() {
           </span>
           <strong>{song?.title ?? item.songId}</strong>
         </div>
-        <span className="live-key">
-          {keyName(item.key, notation)}
-          {item.capo ? <small>capo {item.capo}</small> : null}
-        </span>
+        <div className="live-key-box">
+          <button
+            className="live-key-step"
+            onClick={() => changeKey(transposeKey(item.key, -1))}
+            aria-label="Bajar medio tono"
+          >
+            −½
+          </button>
+          <label className="live-key">
+            <select value={item.key} onChange={(e) => changeKey(e.target.value as Key)} aria-label="Tonalidad">
+              {KEYS.map((k) => (
+                <option key={k} value={k}>
+                  {keyName(k, notation)}
+                </option>
+              ))}
+            </select>
+            <span aria-hidden="true">{keyName(item.key, notation)}</span>
+            {item.capo ? <small>capo {item.capo}</small> : null}
+          </label>
+          <button
+            className="live-key-step"
+            onClick={() => changeKey(transposeKey(item.key, 1))}
+            aria-label="Subir medio tono"
+          >
+            +½
+          </button>
+        </div>
       </header>
 
       <div className="live-tools">
