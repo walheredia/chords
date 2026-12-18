@@ -7,33 +7,33 @@
 # Para completar: Editar → Pegar letra (cada sección una sola vez).
 
 {start_of_verse: Verso}
-[1]@Te
-[4]@Ardiendo
-[6m]@Te
-[4]@Este
+[1]Te amamos
+[4]Ardiendo está el corazón
+[6m]Te esperamos
+[4]Este es nuestro clamor
 {end_of_verse}
 
 {start_of_chorus: Coro}
-[1]@Bienvenido
-[6m]@Bienvenido
-[5]@una
-[4]@casa
+[1]Te amamos
+[6m]Ardiendo está el corazón
+[5]Te esperamos
+[4]Este es nuestro clamor
 {end_of_chorus}
 
 {start_of_bridge: Puente}
-[1]@Hosanna [6m]@Hosanna:2
-[5]@Hosanna [2m]@Rey
+[1][6m]Bienvenido Rey
+[5][2m]Bienvenido a casa
 {end_of_bridge}
 
 {start_of_bridge: Puente 2}
-[1]@toda
-~
-[2m]@fiesta [5/3]@ciudad
-[6m]@entrando
+[1]Hay una morada preparada
+Una casa destinada para ti
+Hosa[2m]nna, Hosa[5/3]nna
+Hosa[6m]nna al Rey
 {end_of_bridge}
 
 {start_of_bridge: Puente 3}
-[1]@Mi
-[6m]@Mi
-[5]@Amado [2m]@reinar
+[1]Que toda la tierra cante
+[6m]Que se una el cielo también
+[5][2m]Hay fiesta en la gran ciudad
 {end_of_bridge}
