@@ -1,8 +1,29 @@
 {
   "id": "2026-12-27-oelp7ion04",
   "date": "2026-12-23",
-  "items": [],
-  "updatedAt": "2026-12-23T18:24:11.558Z",
+  "items": [
+    {
+      "songId": "nos-unimos-al-cielo",
+      "key": "G",
+      "uid": "m0qk06q23d"
+    },
+    {
+      "songId": "al-que-esta-sentado",
+      "key": "G",
+      "uid": "lzbpz4q72i"
+    },
+    {
+      "songId": "deseable",
+      "key": "G",
+      "uid": "2atb0vqc25"
+    },
+    {
+      "songId": "mi-mirada-puesta-en-ti",
+      "key": "G",
+      "uid": "c8k4zdqk4f"
+    }
+  ],
+  "updatedAt": "2026-12-23T18:25:26.433Z",
   "directorId": "hh2jfdousx",
   "title": "Cuarto de Oración"
 }
