@@ -1,0 +1,18 @@
+{title: Mi mirada puesta en ti}
+{time: 4/4}
+
+# Progresiones por sección (de la hoja de referencia). Falta la ubicación de cada grado en la letra.
+# 4/6 de la hoja (4 con el 6.º de la escala en el bajo) = 4/3 en la app (en C: F/A).
+
+{start_of_verse: Verso}
+[6m] | [4] | [1] | [5] |
+{end_of_verse}
+
+{start_of_chorus: Coro}
+[2m] | [6m] | [1] | [5] |
+{end_of_chorus}
+
+{start_of_bridge: Puente}
+[6m] | [4/3] | [1/5] | [3m] |
+[4] | [5] |
+{end_of_bridge}
