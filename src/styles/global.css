@@ -1670,3 +1670,76 @@ a {
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* ---------- En vivo: fila de grados + barra anterior/actual/siguiente ---------- */
+.live-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.live-bottom .live-nav {
+  position: static;
+  border-top: 0;
+  background: transparent;
+  padding: 8px max(12px, env(safe-area-inset-left)) 10px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.degree-strip {
+  display: flex;
+  justify-content: center;
+  padding: 6px max(12px, env(safe-area-inset-left)) 0;
+  overflow-x: auto;
+}
+
+.degree-cell {
+  flex: 1 1 0;
+  max-width: 110px;
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 2px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.degree-cell + .degree-cell {
+  margin-left: 6px;
+}
+
+.degree-cell small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+.degree-cell strong {
+  font-size: 16px;
+  color: var(--accent);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.live-content {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 150px);
+}
+
+/* Celular angosto: celdas más compactas */
+@media (max-width: 420px) {
+  .degree-cell + .degree-cell {
+    margin-left: 4px;
+  }
+  .degree-cell strong {
+    font-size: 14px;
+  }
+}

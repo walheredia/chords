@@ -93,3 +93,16 @@ describe('capo', () => {
   it('suena en C con capo 3 → formas de A', () => expect(capoShape('C', 3)).toBe('A'));
   it('sin capo, mismas formas', () => expect(capoShape('D', 0)).toBe('D'));
 });
+
+import { scaleChords } from '../src/lib/transpose';
+
+describe('grados de la tonalidad', () => {
+  it('en G', () => {
+    expect(scaleChords('G', 'american').map((d) => `${d.degree}=${d.chord}`)).toEqual([
+      '1=G', '2m=Am', '3m=Bm', '4=C', '5=D', '6m=Em', '7dim=F#dim',
+    ]);
+  });
+  it('en latino', () => {
+    expect(scaleChords('D', 'latin').map((d) => d.chord)).toEqual(['Re', 'Mim', 'Fa#m', 'Sol', 'La', 'Sim', 'Do#dim']);
+  });
+});

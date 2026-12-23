@@ -131,6 +131,15 @@ export function capoShape(key: Key, capo: number): Key {
 
 export const CAPO_MAX = 9;
 
+/** Los 7 grados de la escala mayor con su acorde en la tonalidad dada (para consulta rápida). */
+export function scaleChords(key: Key, notation: Notation): { degree: string; chord: string }[] {
+  const qualities = ['', 'm', 'm', '', '', 'm', 'dim'];
+  return qualities.map((q, i) => {
+    const degree = `${i + 1}${q}`;
+    return { degree, chord: transposeDegree(degree, key, notation) ?? '' };
+  });
+}
+
 const FLAT_TO_SHARP: Record<string, Key> = { Db: 'C#', Eb: 'D#', Gb: 'F#', Ab: 'G#', Bb: 'A#', Cb: 'B', Fb: 'E' };
 
 /** Acepta "C", "c#", "Bb", etc. y devuelve la tonalidad con sostenidos, o null. */

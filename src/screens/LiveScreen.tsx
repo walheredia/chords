@@ -6,7 +6,7 @@ import SongPicker from '../components/SongPicker';
 import { saveSetlist, useDirectors, useHistory, useSetlist } from '../lib/library';
 import { addItem, insertItemAt, removeItem, suggestKey, updateItem, type SetlistItem } from '../lib/setlist';
 import { useCatalog } from '../lib/songs';
-import { KEYS, capoShape, keyName, transposeKey, type Key } from '../lib/transpose';
+import { KEYS, capoShape, keyName, scaleChords, transposeKey, type Key } from '../lib/transpose';
 import { useWakeLock } from '../lib/useWakeLock';
 import { FONT_MAX, FONT_MIN, usePrefs } from '../store/prefs';
 
@@ -26,7 +26,7 @@ export default function LiveScreen() {
   const [fitSize, setFitSize] = useState<number | null>(null);
   const [viewport, setViewport] = useState(() => `${window.innerWidth}x${window.innerHeight}`);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const [picking, setPicking] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -250,7 +250,17 @@ export default function LiveScreen() {
         )}
       </div>
 
-      <nav className="live-nav" ref={navRef}>
+      <div className="live-bottom" ref={navRef}>
+      {/* Grados de la tonalidad actual (con capo: las formas que se tocan) */}
+      <div className="degree-strip" aria-label="Grados de la tonalidad">
+        {scaleChords(capoShape(item.key, item.capo ?? 0), notation).map((d) => (
+          <span key={d.degree} className="degree-cell">
+            <small>{d.degree.replace('dim', '°')}</small>
+            <strong>{d.chord}</strong>
+          </span>
+        ))}
+      </div>
+      <nav className="live-nav">
         <button onClick={() => go(index - 1)} disabled={!prev} className="live-prev">
           <small>‹ Anterior</small>
           <span className="live-nav-title">
@@ -272,6 +282,7 @@ export default function LiveScreen() {
           </span>
         </button>
       </nav>
+      </div>
 
       {toast && (
         <div className="toast" role="status">
