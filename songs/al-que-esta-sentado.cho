@@ -3,21 +3,10 @@
 {time: 4/4}
 {keys: G}
 
-# Plantilla de grados (base G). Para completar: Editar → Pegar letra.
-# G2 = 1add9 · C9 = 4add9 · C11 = 4add11 · D4 = 5sus4
-
-{start_of_part: Intro}
-[4add9] [6m] [1]
-[4add9] [6m] [1] [5]
-[4add9] [6m] [1]
-[4add9] [6m] [1/3] [5] [5sus4]
-[4add9] [5] [4add9] [5]
-{end_of_part}
-
 {start_of_verse: Verso}
-Quie[1add9]ro conocerte
+Quie[1]ro conocerte
 Ca[6m]da día más a ti
-Entr[5]ar en tu presencia y a[4]dor[4add11]ar[4]
+Entr[5]ar en tu presencia y a[4]dorar
 Revé[6m]lanos tu gloria
 Dese[5]amos ir mucho más en ti
 Quer[4]emos tu presencia
@@ -25,29 +14,16 @@ Jes[5sus4]ús[5]
 {end_of_verse}
 
 {start_of_chorus: Coro}
-[1add9]Al que está sentado en el trono
+[1]Al que está sentado en el trono
 [6m]Al que vive para siempre y siempre
 Sea la gl[2m]oria, sea la [1/3]honra y el poder
 Sea la gl[4]oria, sea la h[5]onra y el p[5sus4]oder
 {end_of_chorus}
 
-{start_of_chorus: Coro 2}
-[1add9]Al que está sentado en el trono
-[6m]Al que vive para siempre y siempre
-Sea la gl[2m]oria, sea la [1/3]honra y el poder
-Sea la gl[4]oria[4add11]
-Sea la h[5]onra y el po[5sus4]der
-{end_of_chorus}
-
-{start_of_part: Intro 2}
-[4] [6m] [1add9]
-[4] [6m] [1]
-[2m] [6m] [3m7]
-{end_of_part}
 
 {start_of_bridge: Puente}
-[4]intro[6m][1add9]
-[4]Santo[6m][1add9]
-Tu eres s[2m][3m]anto
-[5]Tu eres santo, s[4]anto, santo
+Tu eres s[2m]anto
+Santo Sa[1/3]nto
+Santo Santo[4]
+Eres tu[5]
 {end_of_bridge}
