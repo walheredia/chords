@@ -5,15 +5,15 @@
 # Plantilla de grados (base G). Para completar: Editar → Pegar letra (cada sección una sola vez).
 
 {start_of_verse: Verso}
-[1]@
-[4]@Rey
-[6m]@cielo+1
-[4]@Rey
-[1]@cielo+1
-[4]@Rey
+[1]Nos unimos al cielo
+para adorar al [4]Rey
+Nos unimos al c[6m]ielo
+para adorar al [4]Rey
+Nos unimos al c[1]ielo
+para adorar al [4]Rey
 {end_of_verse}
 
 {start_of_chorus: Coro}
-[2m]@Jesús+3
-[1/3]@ [4]@naciones+1
+Su nombre es Jes[2m]ús
+[1/3]Rey de las n[4]aciones
 {end_of_chorus}
