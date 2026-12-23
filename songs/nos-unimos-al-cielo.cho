@@ -1,0 +1,19 @@
+{title: Nos unimos al cielo}
+{time: 4/4}
+{keys: G}
+
+# Plantilla de grados (base G). Para completar: Editar → Pegar letra (cada sección una sola vez).
+
+{start_of_verse: Verso}
+[1]@
+[4]@Rey
+[6m]@cielo+1
+[4]@Rey
+[1]@cielo+1
+[4]@Rey
+{end_of_verse}
+
+{start_of_chorus: Coro}
+[2m]@Jesús+3
+[1/3]@ [4]@naciones+1
+{end_of_chorus}
