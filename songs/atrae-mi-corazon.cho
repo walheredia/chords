@@ -1,0 +1,22 @@
+{title: Atrae mi corazón}
+{time: 4/4}
+
+# Progresiones por sección (de la hoja de referencia).
+# 5/7 de la hoja (5 con el 7.º de la escala en el bajo) = 5/3 en la app (en C: G/B).
+
+{start_of_verse: Verso}
+Es a ti
+[4] | [4] | [2m] | [2m] |
+[4] | [5] | [6m] [5/3] | [1] |
+{end_of_verse}
+
+{start_of_part: Pre coro}
+Atrae mi corazón
+[4] | [4] | [2m] | [2m] |
+[4] | [5] | [6m] [5/3] | [1] |
+{end_of_part}
+
+{start_of_chorus: Coro}
+Yo en ti
+[4] | [2m] | [6m] | [5] |
+{end_of_chorus}
