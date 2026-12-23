@@ -15,28 +15,28 @@
 {end_of_part}
 
 {start_of_verse: Verso}
-[1add9]@Quiero+4
-[6m]@Cada+2
-[5]@Entrar+4 [4]@adorar+1 [4add11]@adorar+4 [4]@$
-[6m]@Revélanos+4
-[5]@Deseamos+4
-[4]@Queremos+4
-[5sus4]@Jesús+3 [5]@$
+Quie[1add9]ro conocerte
+Ca[6m]da día más a ti
+Entr[5]ar en tu presencia y a[4]dor[4add11]ar[4]
+Revé[6m]lanos tu gloria
+Dese[5]amos ir mucho más en ti
+Quer[4]emos tu presencia
+Jes[5sus4]ús[5]
 {end_of_verse}
 
 {start_of_chorus: Coro}
-[1add9]@
-[6m]@
-[2m]@gloria+2 [1/3]@honra
-[4]@gloria+2 [5]@honra+1 [5sus4]@poder+1
+[1add9]Al que está sentado en el trono
+[6m]Al que vive para siempre y siempre
+Sea la gl[2m]oria, sea la [1/3]honra y el poder
+Sea la gl[4]oria, sea la h[5]onra y el p[5sus4]oder
 {end_of_chorus}
 
 {start_of_chorus: Coro 2}
-[1add9]@
-[6m]@
-[2m]@gloria+2 [1/3]@honra
-[4]@gloria+2 [4add11]@$
-[5]@honra+1 [5sus4]@poder+2
+[1add9]Al que está sentado en el trono
+[6m]Al que vive para siempre y siempre
+Sea la gl[2m]oria, sea la [1/3]honra y el poder
+Sea la gl[4]oria[4add11]
+Sea la h[5]onra y el po[5sus4]der
 {end_of_chorus}
 
 {start_of_part: Intro 2}
@@ -46,8 +46,8 @@
 {end_of_part}
 
 {start_of_bridge: Puente}
-[4]@ [6m]@$ [1add9]@$
-[4]@santo [6m]@$ [1add9]@$
-[2m]@santo+1 [3m]@santo:3
-[4]@santo:2+1 [5]@tu
+[4]intro[6m][1add9]
+[4]Santo[6m][1add9]
+Tu eres s[2m][3m]anto
+[5]Tu eres santo, s[4]anto, santo
 {end_of_bridge}
