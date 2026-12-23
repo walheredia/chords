@@ -1,0 +1,27 @@
+{title: Con tus cuerdas de amor}
+{artist: JOVS}
+{time: 6/8}
+
+# Progresiones por sección (de la hoja de referencia).
+
+{start_of_verse: Verso}
+Mi alma estaba
+[1] | [4] | [5] [1/3] | [4] |
+{end_of_verse}
+
+{start_of_part: Pre coro}
+Ahora entiendo que
+[2m] | [6m] [5] |
+{end_of_part}
+
+{start_of_chorus: Coro}
+Con tus cuerdas de amor
+[4] | [1/3] | [2m] [1/3] |
+{end_of_chorus}
+
+{start_of_bridge: Puente}
+No quiero adorarte…
+[4] | [6m] |
+Voy a adorarte…
+[2m] | [1/3] | [4] | [5] |
+{end_of_bridge}
