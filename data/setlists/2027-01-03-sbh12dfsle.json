@@ -8,6 +8,11 @@
       "uid": "2gmdsigrzr"
     },
     {
+      "songId": "despierta-mi-alma",
+      "key": "A",
+      "uid": "odlj0e2xye"
+    },
+    {
       "songId": "la-bondad-de-dios",
       "key": "A",
       "uid": "lqbpxdh806"
@@ -16,14 +21,9 @@
       "songId": "mirenlo",
       "key": "A",
       "uid": "aibw98hqaj"
-    },
-    {
-      "songId": "despierta-mi-alma",
-      "key": "A",
-      "uid": "odlj0e2xye"
     }
   ],
-  "updatedAt": "2026-12-31T18:48:27.064Z",
+  "updatedAt": "2026-12-31T18:49:00.609Z",
   "directorId": "qvpvoexkvf",
   "title": "Cuarto de Oración"
 }
