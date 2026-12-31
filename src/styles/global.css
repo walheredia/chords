@@ -1743,3 +1743,31 @@ a {
     font-size: 14px;
   }
 }
+
+/* Selector de canciones: anclado arriba, para que el teclado del celular no tape la lista */
+.picker-backdrop {
+  align-items: flex-start;
+}
+
+.picker-sheet {
+  border-radius: 0 0 16px 16px;
+  padding-top: calc(env(safe-area-inset-top) + 12px);
+  padding-bottom: 12px;
+  max-height: 100%;
+}
+
+.picker-sheet .picker-list {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+@media (min-width: 700px) {
+  .picker-backdrop {
+    align-items: center;
+  }
+  .picker-sheet {
+    border-radius: 16px;
+    padding-top: 14px;
+    max-height: 80vh;
+  }
+}

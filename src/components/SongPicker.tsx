@@ -15,9 +15,24 @@ interface Props {
 /** Hoja para buscar y elegir una canción, con la tonalidad sugerida al lado. */
 export default function SongPicker({ title, notation, suggest, onPick, onClose }: Props) {
   const [query, setQuery] = useState('');
+  // Alto visible real (sin el teclado del celular), para que la lista no quede tapada.
+  const [visibleHeight, setVisibleHeight] = useState<number | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const { search } = useCatalog();
   const results = search(query);
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const update = () => setVisibleHeight(vv.height);
+    update();
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+    };
+  }, []);
 
   useEffect(() => {
     input.current?.focus();
@@ -27,8 +42,18 @@ export default function SongPicker({ title, notation, suggest, onPick, onClose }
   }, [onClose]);
 
   return (
-    <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
+    <div
+      className="sheet-backdrop picker-backdrop"
+      onClick={onClose}
+      style={visibleHeight ? { height: visibleHeight, bottom: 'auto' } : undefined}
+    >
+      <div
+        className="sheet picker-sheet"
+        role="dialog"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+        style={visibleHeight ? { maxHeight: visibleHeight - 12 } : undefined}
+      >
         <div className="sheet-header">
           <h2>{title}</h2>
           <button className="link-button" onClick={onClose}>
@@ -62,7 +87,7 @@ export default function SongPicker({ title, notation, suggest, onPick, onClose }
             );
           })}
         </ul>
-        {results.length === 0 && <p className="empty">Sin resultados.</p>}
+        {results.length === 0 && <p className="empty">No hay canciones que coincidan con “{query}”.</p>}
       </div>
     </div>
   );
